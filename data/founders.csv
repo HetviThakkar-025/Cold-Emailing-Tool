@@ -1,0 +1,4 @@
+startup_name,name,role,education,past_companies,city,linkedin_url,source_url,email,email_status,email_confidence,email_method
+Acme Robotics,Asha Rao,CEO,IIT Bombay,Flipkart; GreyOrange,Bengaluru,https://www.linkedin.com/in/example-asha,https://example.com/acme-robotics,asha@acmerobotics.example,likely,0.7,pattern:first
+Ledgerly,Vikram Shah,CTO,BITS Pilani,Razorpay,Mumbai,https://www.linkedin.com/in/example-vikram,https://example.com/ledgerly,vikram.shah@ledgerly.example,verified,0.95,smtp_check
+GreenLoop,Meera Patel,Co-founder,Nirma University,Tata Chemicals,Ahmedabad,https://www.linkedin.com/in/example-meera,https://example.com/greenloop,,unknown,0,

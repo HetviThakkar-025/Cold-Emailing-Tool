@@ -1,0 +1,3 @@
+# Seed
+
+`backend/seed.py` loads `data/startups.csv` and `data/founders.csv` into the SQLite database, so the app has startups and founders to work with before any real data collection exists. Founders are linked to startups through the `startup_name` column, which must match a startup's `name`. Rows are upserted by name, so you can edit the CSVs and run the script again without creating duplicates, and `--reset` drops and recreates all tables first. `read_csv()` reads a file and trims every value. `seed()` upserts startups first, then founders: it skips any founder whose startup is unknown, converts `email_confidence` to a float, and replaces an invalid `email_status` with `unknown`. The CSVs ship with three placeholder rows each, using `.example` domains.

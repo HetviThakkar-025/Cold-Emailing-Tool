@@ -1,0 +1,4 @@
+name,domain,sector,city,stage,description,source_url
+Acme Robotics,acmerobotics.example,Robotics,Bengaluru,Seed,Low-cost warehouse picking robots for mid-size retailers.,https://example.com/acme-robotics
+Ledgerly,ledgerly.example,Fintech,Mumbai,Series A,Automated bookkeeping for small businesses.,https://example.com/ledgerly
+GreenLoop,greenloop.example,Climate,Ahmedabad,Pre-seed,Marketplace for recycled industrial plastics.,https://example.com/greenloop
