@@ -6,11 +6,14 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.services.cv_extract import (
     ScannedPdfError,
+    classify_url,
+    extract_links,
     extract_profile,
     extract_text,
     facts_from_manual,
     match_skills,
     parse_profile,
+    scrub_phones,
 )
 from pdf_factory import make_pdf
 
@@ -50,7 +53,7 @@ def sample() -> tuple[str, object]:
 
 def _all_snippets(facts) -> list[str]:
     snippets = []
-    for key in ("name", "email", "city"):
+    for key in ("name", "email", "city", "github_url", "linkedin_url", "portfolio_url"):
         fact = getattr(facts, key)
         if fact:
             snippets.append(fact.source_snippet)
@@ -111,7 +114,8 @@ def test_every_fact_has_an_exact_cv_snippet(sample):
     assert snippets and all(snippets)
     for snippet in snippets:
         for line in snippet.split("\n"):
-            assert line in cv_lines, f"snippet line not in CV: {line!r}"
+            # A snippet is a whole CV line, or part of one (the email fact is the address only).
+            assert any(line in cv_line for cv_line in cv_lines), f"snippet line not in CV: {line!r}"
     assert all(f.source == "cv" for f in facts.skills)
 
 
@@ -262,7 +266,10 @@ def test_manual_endpoint_accepts_form_and_returns_same_shape(client):
     )
     assert res.status_code == 200, res.text
     body = res.json()
-    assert set(body) == {"name", "email", "city", "education", "companies", "skills", "interests", "projects"}
+    assert set(body) == {
+        "name", "email", "city", "github_url", "linkedin_url", "portfolio_url",
+        "education", "companies", "skills", "interests", "projects",
+    }
     assert [s["name"] for s in body["skills"]] == ["Kubernetes", "scikit-learn"]
     assert body["city"]["source"] == "manual"
 
@@ -342,7 +349,7 @@ def test_no_skills_from_header_or_contact_line():
 
 
 def test_glyphs_and_link_labels_removed_from_snippets(synthetic):
-    assert synthetic.email.source_snippet == "+91 90000 00000 | aarav.mehta@example.com"
+    assert synthetic.email.source_snippet == "aarav.mehta@example.com"
     for snippet in _all_snippets(synthetic):
         assert GLYPH not in snippet and "♂" not in snippet
         for label in ("Source Code", "Live Link", "LinkedIn"):
@@ -478,3 +485,190 @@ def test_bullets_only_yield_specific_tools(synthetic):
     assert inferred == {"Tavily", "Groq", "HuggingFace Spaces", "LangChain", "Streamlit", "FastAPI"}
     assert "Artificial Intelligence" not in {s.name for s in synthetic.skills}
     assert "Machine Learning" not in {s.name for s in synthetic.skills}
+
+
+# =========================================================================
+# Hyperlink annotations and phone numbers. Synthetic data only.
+# =========================================================================
+PILCROW = "¶"  # icon-glyph residue that the test PDF font can encode
+FAKE_PHONE = "+91 90000 00000"
+
+LINKED_CV = [
+    "Aarav Mehta",
+    [f"Mobile: {FAKE_PHONE} | ", ("aarav.mehta@example.com", "mailto:aarav.mehta@example.com"),
+     " | ", (f"{PILCROW} LinkedIn", "https://www.linkedin.com/in/example-user/"),
+     " | ", (f"{PILCROW} GitHub", "https://github.com/example-user"),
+     " | ", ("Portfolio", "https://example-user.example.com/")],
+    "Pune, Maharashtra",
+    "Education",
+    "Example Institute of Technology, Pune",
+    "B.Tech in Artificial Intelligence and Data Science Sept 2023 – Present",
+    "Projects",
+    ["DocQA Assistant ", (f"{PILCROW} Source Code", "https://github.com/example-user/docqa"),
+     " | ", (f"{PILCROW} Live Link", "https://docqa.example.com")],
+    "• Tech: Python, LangChain, FAISS, Groq",
+    "Technical Skills",
+    "Languages: Python, SQL",
+]
+
+
+@pytest.fixture(scope="module")
+def linked():
+    return extract_profile(make_pdf([LINKED_CV]))
+
+
+# ---- links ---------------------------------------------------------------
+def test_pdf_fixture_really_has_link_annotations():
+    urls = [link.url for link in extract_links(make_pdf([LINKED_CV]))]
+    assert "https://github.com/example-user" in urls
+    assert "mailto:aarav.mehta@example.com" in urls
+    assert len(urls) == 6
+
+
+def test_links_classified_from_annotations(linked):
+    _, facts = linked
+    assert facts.github_url.model_dump() == {
+        "value": "https://github.com/example-user", "source_snippet": "GitHub", "source": "cv_link",
+    }
+    assert facts.linkedin_url.value == "https://www.linkedin.com/in/example-user"
+    assert facts.linkedin_url.source_snippet == "LinkedIn"
+    assert facts.portfolio_url.value == "https://example-user.example.com"
+    assert facts.portfolio_url.source_snippet == "Portfolio"
+
+
+def test_repo_and_project_links_are_not_profile_or_portfolio():
+    pdf = make_pdf([[
+        "Riya Kapoor",
+        "riya@example.com",
+        "Projects",
+        ["Chat Bot | ", ("Source Code", "https://github.com/example-user/chat-bot"),
+         " | ", ("Live Link", "https://chat.example.com")],
+        "• Tech: Python",
+    ]])
+    _, facts = extract_profile(pdf)
+    assert facts.github_url is None  # a repo URL is not a profile
+    assert facts.portfolio_url is None  # web link outside the header area
+    assert facts.linkedin_url is None
+
+
+def test_links_read_from_every_page():
+    page1 = ["Riya Kapoor", "Education", "Example University"]
+    page2 = ["Projects", ["Profiles: ", ("LinkedIn", "linkedin.com/in/example-user")]]
+    _, facts = extract_profile(make_pdf([page1, page2]))
+    assert facts.linkedin_url.value == "https://www.linkedin.com/in/example-user"
+
+
+def test_link_without_label_uses_url_as_snippet():
+    pdf = make_pdf([["Riya Kapoor", ["Links: ", ("", "https://github.com/example-user")], "Education", "Example University"]])
+    _, facts = extract_profile(pdf)
+    assert facts.github_url.source_snippet == "https://github.com/example-user"
+
+
+def test_no_links_leaves_fields_null(sample):
+    _, facts = sample
+    assert facts.github_url is None and facts.linkedin_url is None and facts.portfolio_url is None
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://github.com/example-user", ("github", "https://github.com/example-user")),
+        ("github.com/example-user/", ("github", "https://github.com/example-user")),
+        ("https://www.github.com/example-user?tab=repositories", ("github", "https://github.com/example-user")),
+        ("https://github.com/example-user/some-repo", ("other", "https://github.com/example-user/some-repo")),
+        ("https://github.com/features", ("other", "https://github.com/features")),
+        ("https://in.linkedin.com/in/example-user/", ("linkedin", "https://www.linkedin.com/in/example-user")),
+        ("https://www.linkedin.com/company/example-co", ("other", "https://www.linkedin.com/company/example-co")),
+        ("example-user.example.com", ("web", "https://example-user.example.com")),
+        ("mailto:someone@example.com", None),
+        ("tel:+919000000000", None),
+    ],
+)
+def test_classify_url(url, expected):
+    assert classify_url(url) == expected
+
+
+# ---- phone numbers and header snippets -----------------------------------
+@pytest.mark.parametrize(
+    "line",
+    [
+        f"Mobile: {FAKE_PHONE} | someone@example.com",
+        "Phone: 090000-00000 | someone@example.com",
+        "(+91) 90000 00000 | someone@example.com",
+        "Mob. No.: 9000000000 | someone@example.com",
+        f"{PILCROW} {FAKE_PHONE} {PILCROW} someone@example.com",
+        "+1 (555) 010-0000 | someone@example.com",
+    ],
+)
+def test_phone_numbers_never_reach_snippets(line):
+    facts = parse_profile(f"Riya Kapoor\n{line}\nPune")
+    assert facts.email.source_snippet == "someone@example.com"
+    dumped = facts.model_dump_json()
+    for digits in ("90000", "9000000000", "010-0000"):
+        assert digits not in dumped
+    assert "Mobile" not in dumped and "Phone" not in dumped
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["2019 – 2023", "Sept 2023 – Present", "2,000 PDFs", "CGPA: 8.9/10", "2021 2022 2023 2024"],
+)
+def test_phone_scrub_leaves_dates_and_numbers(text):
+    assert scrub_phones(text) == text
+
+
+def test_header_snippets_clean(linked):
+    raw_text, facts = linked
+    assert facts.email.source_snippet == "aarav.mehta@example.com"
+    for snippet in _all_snippets(facts):
+        assert PILCROW not in snippet and "90000" not in snippet and "Mobile" not in snippet
+    assert "90000" not in raw_text and "Mobile" not in raw_text  # phone not even in stored text
+
+
+# ---- manual form and API --------------------------------------------------
+def test_manual_link_fields():
+    facts = facts_from_manual(
+        github_url="github.com/example-user", linkedin_url="https://linkedin.com/in/example-user/",
+        portfolio_url="https://example-user.example.com",
+    )
+    assert facts.github_url.value == "https://github.com/example-user"
+    assert facts.github_url.source == "manual"
+    assert facts.github_url.source_snippet == "github.com/example-user"
+    assert facts.linkedin_url.value == "https://www.linkedin.com/in/example-user"
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"github_url": "https://github.com/example-user/repo"},
+        {"linkedin_url": "https://github.com/example-user"},
+        {"portfolio_url": "https://github.com/example-user"},
+    ],
+)
+def test_manual_link_fields_validated(kwargs):
+    with pytest.raises(ValueError):
+        facts_from_manual(**kwargs)
+
+
+def test_upload_persists_links_and_no_phone(client):
+    res = client.post("/api/profile/upload", files={"file": ("cv.pdf", make_pdf([LINKED_CV]), "application/pdf")})
+    assert res.status_code == 200, res.text
+    assert res.json()["github_url"]["source"] == "cv_link"
+
+    from app.database import SessionLocal
+    from app.models import UserProfile
+
+    with SessionLocal() as db:
+        profile = db.query(UserProfile).first()
+        assert profile.github_url == "https://github.com/example-user"
+        assert profile.linkedin_url == "https://www.linkedin.com/in/example-user"
+        assert profile.portfolio_url == "https://example-user.example.com"
+        for stored in (profile.raw_text, profile.facts_json):
+            assert "90000" not in stored
+
+
+def test_manual_endpoint_link_fields(client):
+    ok = client.post("/api/profile/manual", data={"github_url": "github.com/example-user"})
+    assert ok.status_code == 200 and ok.json()["github_url"]["value"] == "https://github.com/example-user"
+    bad = client.post("/api/profile/manual", data={"linkedin_url": "https://example.com/me"})
+    assert bad.status_code == 422

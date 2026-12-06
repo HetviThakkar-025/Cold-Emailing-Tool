@@ -4,7 +4,8 @@ export type EmailStatus = "verified" | "likely" | "catch_all" | "unknown";
 export type OutreachStatus = "drafted" | "test_sent" | "contacted" | "replied" | "no_reply" | "meeting";
 
 // Every fact carries provenance: the exact CV line (or typed text) it came from.
-export type FactSource = "cv" | "manual";
+// cv: CV text; cv_link: a hyperlink annotation in the CV PDF; manual: typed by the user
+export type FactSource = "cv" | "cv_link" | "manual";
 interface Provenance {
   source_snippet: string | null;
   source: FactSource;
@@ -39,6 +40,9 @@ export interface ProfileFacts {
   name: ValueFact | null;
   email: ValueFact | null;
   city: ValueFact | null;
+  github_url: ValueFact | null;
+  linkedin_url: ValueFact | null;
+  portfolio_url: ValueFact | null;
   education: EducationFact[];
   companies: CompanyFact[];
   skills: SkillFact[];
@@ -56,6 +60,9 @@ export interface ManualProfileForm {
   skills?: string; // comma- or newline-separated
   interests?: string; // comma- or newline-separated
   projects?: string; // Name | tech1, tech2
+  github_url?: string; // https://github.com/<user>
+  linkedin_url?: string; // https://www.linkedin.com/in/<id>
+  portfolio_url?: string; // personal site
 }
 
 export interface Startup {

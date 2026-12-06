@@ -13,6 +13,7 @@ import unicodedata
 from dataclasses import dataclass, field as dc_field
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlparse
 
 from pypdf import PdfReader
 
@@ -38,14 +39,45 @@ class ScannedPdfError(CvExtractError):
 
 
 # --------------------------------------------------------------------------
-# PDF -> text
+# PDF -> text + hyperlinks
 # --------------------------------------------------------------------------
-def extract_text(data: bytes) -> str:
+@dataclass
+class _Fragment:
+    page: int
+    x: float
+    y: float
+    text: str
+
+
+@dataclass
+class PdfLink:
+    url: str
+    label: str | None  # visible text under the link, if any
+    page: int  # 0-based
+    in_header: bool  # first page, above the first section heading
+
+
+@dataclass
+class _PdfContent:
+    text: str
+    links: list[PdfLink]
+
+
+def _read_pdf(data: bytes) -> _PdfContent:
     try:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted:
             reader.decrypt("")
-        pages = [(page.extract_text() or "") for page in reader.pages]
+        pages: list[str] = []
+        fragments: list[_Fragment] = []
+        for index, page in enumerate(reader.pages):
+            def visit(text, cm, tm, _font, _size, _page=index):
+                if text and text.strip():
+                    x = tm[4] * cm[0] + tm[5] * cm[2] + cm[4]
+                    y = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
+                    fragments.append(_Fragment(_page, x, y, text))
+
+            pages.append(page.extract_text(visitor_text=visit) or "")
     except Exception as exc:  # pypdf raises many different error types
         raise CvExtractError(f"Could not read the PDF: {exc}") from exc
 
@@ -59,12 +91,168 @@ def extract_text(data: bytes) -> str:
             "(image-only). Upload a text-based PDF exported from Word/Google Docs/LaTeX, "
             "or enter your profile manually."
         )
-    return "\n".join(pages)
+    # Phone numbers are never kept, not even in the stored raw text.
+    text = "\n".join(_tidy(scrub_phones(line)) for line in "\n".join(pages).splitlines())
+    return _PdfContent(text=text, links=_read_links(reader, fragments))
+
+
+def _header_floor(reader: PdfReader, fragments: list[_Fragment]) -> float:
+    """y of the first section heading on page 1; links above it are in the header area."""
+    for frag in sorted((f for f in fragments if f.page == 0), key=lambda f: -f.y):
+        if _heading(_normalise(_clean(frag.text))):
+            return frag.y
+    return float(reader.pages[0].mediabox.top) * 0.75
+
+
+def _label_under(fragments: list[_Fragment], page: int, rect: tuple[float, float, float, float]) -> str | None:
+    x0, y0, x1, y1 = rect
+    parts = [
+        f for f in fragments
+        if f.page == page and y0 - 2 <= f.y <= y1 + 2 and x0 - 2 <= f.x < x1 - 1
+    ]
+    text = " ".join(f.text for f in sorted(parts, key=lambda f: f.x))
+    text = re.sub(r"\s+", " ", "".join(" " if _is_glyph(ch) else ch for ch in text)).strip(" |•·:")
+    if not text or "|" in text or len(text) > 60 or not re.search(r"[A-Za-z0-9]", text):
+        return None
+    return text
+
+
+def _read_links(reader: PdfReader, fragments: list[_Fragment]) -> list[PdfLink]:
+    floor = _header_floor(reader, fragments)
+    links: list[PdfLink] = []
+    for index, page in enumerate(reader.pages):
+        try:
+            annots = page.get("/Annots")
+            annots = annots.get_object() if annots is not None else []
+        except Exception:
+            continue
+        for ref in annots:
+            try:
+                annot = ref.get_object()
+                if annot.get("/Subtype") != "/Link":
+                    continue
+                action = annot.get("/A")
+                action = action.get_object() if action is not None else None
+                uri = action.get("/URI") if action is not None else None
+                if uri is None:
+                    continue
+                url = str(uri.get_object() if hasattr(uri, "get_object") else uri).strip()
+                coords = [float(v) for v in annot.get("/Rect", [0, 0, 0, 0])]
+            except Exception:
+                continue
+            x0, x1 = sorted(coords[0::2])
+            y0, y1 = sorted(coords[1::2])
+            links.append(PdfLink(
+                url=url,
+                label=_label_under(fragments, index, (x0, y0, x1, y1)),
+                page=index,
+                in_header=index == 0 and y0 > floor,
+            ))
+    return links
+
+
+def extract_text(data: bytes) -> str:
+    return _read_pdf(data).text
+
+
+def extract_links(data: bytes) -> list[PdfLink]:
+    return _read_pdf(data).links
 
 
 def extract_profile(data: bytes) -> tuple[str, ProfileFacts]:
-    text = extract_text(data)
-    return text, parse_profile(text)
+    content = _read_pdf(data)
+    facts = parse_profile(content.text)
+    apply_links(facts, content.links)
+    return content.text, facts
+
+
+# --------------------------------------------------------------------------
+# Link classification
+# --------------------------------------------------------------------------
+_GITHUB_RESERVED = {
+    "about", "explore", "features", "marketplace", "orgs", "pricing", "settings", "login", "join",
+    "topics", "trending", "sponsors", "collections", "events", "enterprise", "security", "site", "contact",
+}
+_GITHUB_USER_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
+
+
+def _with_scheme(url: str) -> str:
+    url = url.strip()
+    return url if re.match(r"^[a-z][a-z0-9+.\-]*://", url, re.IGNORECASE) else "https://" + url.lstrip("/")
+
+
+def classify_url(url: str) -> tuple[str, str] | None:
+    """Return (kind, normalised_url); kind is github | linkedin | web | other, or None to ignore."""
+    if re.match(r"^\s*(?:mailto|tel|sms|javascript):", url, re.IGNORECASE):
+        return None
+    full = _with_scheme(url)
+    parsed = urlparse(full)
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        return None
+    host = parsed.netloc.lower().rsplit("@", 1)[-1].split(":")[0]
+    host = host.removeprefix("www.")
+    segments = [s for s in parsed.path.split("/") if s]
+    if host == "github.com":
+        if len(segments) == 1 and segments[0].lower() not in _GITHUB_RESERVED and _GITHUB_USER_RE.fullmatch(segments[0]):
+            return "github", f"https://github.com/{segments[0]}"
+        return "other", full  # a repo, gist, org page...: not a profile
+    if host == "linkedin.com" or host.endswith(".linkedin.com"):
+        if len(segments) >= 2 and segments[0].lower() == "in":
+            return "linkedin", f"https://www.linkedin.com/in/{segments[1]}"
+        return "other", full
+    return "web", full.rstrip("/") if parsed.path in ("", "/") else full
+
+
+def apply_links(facts: ProfileFacts, links: list[PdfLink]) -> None:
+    """Fill github_url / linkedin_url / portfolio_url from the first matching link."""
+    for link in links:
+        classified = classify_url(link.url)
+        if classified is None:
+            continue
+        kind, url = classified
+        fact = ValueFact(value=url, source_snippet=link.label or link.url, source="cv_link")
+        if kind == "github" and facts.github_url is None:
+            facts.github_url = fact
+        elif kind == "linkedin" and facts.linkedin_url is None:
+            facts.linkedin_url = fact
+        elif kind == "web" and link.in_header and facts.portfolio_url is None:
+            facts.portfolio_url = fact
+
+
+# --------------------------------------------------------------------------
+# Phone numbers (never extracted or stored)
+# --------------------------------------------------------------------------
+_PHONE_LABEL = (
+    r"(?:\b(?:mobile|mob|phone|ph|tel|telephone|cell|contact|whatsapp)\b\.?"
+    r"(?:\s*(?:no|number)\b\.?)?[^\w+(\n]{0,6})"
+)
+_PHONE_RE = re.compile(
+    rf"{_PHONE_LABEL}?(?<![\w/.])(?:\(?\+\d{{1,3}}\)?[\s\-.]*)?(?:\(?\d\)?[\s\-.]?){{9,13}}\d(?![\w/])",
+    re.IGNORECASE,
+)
+_ORPHAN_PHONE_LABEL = re.compile(
+    r"(?:^|(?<=[|•·]))\s*(?:mobile|mob|phone|ph|tel|telephone|cell|whatsapp)"
+    r"(?:\s*(?:no|number))?\s*[.:]?\s*(?=[|•·]|$)",
+    re.IGNORECASE,
+)
+
+
+def _drop_phone(m: re.Match[str]) -> str:
+    groups = re.findall(r"\d+", m.group(0))
+    if all(len(g) == 4 and g[:2] in ("19", "20") for g in groups):
+        return m.group(0)  # a run of years, not a phone number
+    return " "
+
+
+def _tidy(line: str) -> str:
+    """Drop separators left dangling where a phone number was removed."""
+    line = re.sub(r"(?:\s*\|\s*){2,}", " | ", line)
+    return re.sub(r"^\s*\|\s*|\s*\|\s*$", "", line).rstrip()
+
+
+def scrub_phones(text: str) -> str:
+    text = _PHONE_RE.sub(_drop_phone, text)
+    return _ORPHAN_PHONE_LABEL.sub(" ", text)
 
 
 # --------------------------------------------------------------------------
@@ -178,7 +366,7 @@ _MARK = "\x00"
 _LABEL_UNAMBIGUOUS = re.compile(
     r"\b(?:Source\s+Code|SOURCE\s+CODE|Live\s+Link|LIVE\s+LINK|Live\s+Demo|LIVE\s+DEMO)\b"
 )
-_AMBIGUOUS = r"(?:GitHub|LinkedIn|Demo)(?![\w./])"
+_AMBIGUOUS = r"(?:GitHub|LinkedIn|Demo|Portfolio|Website)(?![\w./])"
 _SEPS = r"[|•·\x00]"
 # GitHub/LinkedIn/Demo are only labels when they sit between separators or icons.
 _LABEL_AMBIGUOUS = (
@@ -192,7 +380,8 @@ def _is_glyph(ch: str) -> bool:
 
 
 def _clean(text: str) -> str:
-    """Remove icon glyph noise and link labels (GitHub, LinkedIn, Live Link, Source Code)."""
+    """Remove phone numbers, icon glyph noise and link labels (GitHub, LinkedIn, Live Link, Source Code)."""
+    text = scrub_phones(text)
     text = "".join(_MARK if _is_glyph(ch) else ch for ch in text)
     text = _LABEL_UNAMBIGUOUS.sub(_MARK, text)
     previous = None
@@ -200,7 +389,7 @@ def _clean(text: str) -> str:
         previous = text
         for pattern in _LABEL_AMBIGUOUS:
             text = pattern.sub(_MARK, text)
-    text = text.replace(_MARK, " ")
+    text = scrub_phones(text.replace(_MARK, " "))  # again: labels may have been split by glyphs
     text = re.sub(r"(?:\s*\|\s*){2,}", " | ", text)
     return re.sub(r"\s{2,}", " ", text).strip(" |")
 
@@ -476,7 +665,8 @@ def _extract_email(lines: list[_Line]) -> ValueFact | None:
     for ln in lines:
         m = _EMAIL_RE.search(ln.text)
         if m:
-            return ValueFact(value=m.group(0).rstrip("."), source_snippet=ln.raw)
+            email = m.group(0).rstrip(".")
+            return ValueFact(value=email, source_snippet=email)
     return None
 
 
@@ -850,6 +1040,9 @@ def facts_from_manual(
     skills: str = "",
     interests: str = "",
     projects: str = "",
+    github_url: str = "",
+    linkedin_url: str = "",
+    portfolio_url: str = "",
 ) -> ProfileFacts:
     """Build ProfileFacts from form text. The snippet is exactly what the user typed.
 
@@ -858,6 +1051,7 @@ def facts_from_manual(
       companies:  Company | Role
       projects:   Name | tech1, tech2
       skills / interests: comma- or newline-separated
+      github_url: github.com/<user>; linkedin_url: linkedin.com/in/<id>; portfolio_url: any http(s) URL
     """
 
     def lines(text: str) -> list[str]:
@@ -881,6 +1075,24 @@ def facts_from_manual(
         name=manual(name.strip()) if name.strip() else None,
         email=manual(email) if email else None,
     )
+    for field_name, typed, wanted in (
+        ("github_url", github_url, "github"),
+        ("linkedin_url", linkedin_url, "linkedin"),
+        ("portfolio_url", portfolio_url, "web"),
+    ):
+        typed = typed.strip()
+        if not typed:
+            continue
+        classified = classify_url(typed)
+        if classified is None or classified[0] != wanted:
+            expected = {
+                "github": "a GitHub profile URL like https://github.com/<user>",
+                "linkedin": "a LinkedIn profile URL like https://www.linkedin.com/in/<id>",
+                "web": "a website URL (not GitHub or LinkedIn)",
+            }[wanted]
+            raise ValueError(f"{field_name} must be {expected}: {typed!r}")
+        setattr(facts, field_name, ValueFact(value=classified[1], source_snippet=typed, source="manual"))
+
     if city.strip():
         facts.city = ValueFact(value=match_city(city) or city.strip(), source_snippet=city.strip(), source="manual")
 

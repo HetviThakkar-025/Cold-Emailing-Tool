@@ -35,6 +35,9 @@ def _persist(db: Session, facts: ProfileFacts, raw_text: str | None = None) -> N
     if raw_text is not None:
         profile.raw_text = raw_text
     profile.city = facts.city.value if facts.city else ""
+    profile.github_url = facts.github_url.value if facts.github_url else ""
+    profile.linkedin_url = facts.linkedin_url.value if facts.linkedin_url else ""
+    profile.portfolio_url = facts.portfolio_url.value if facts.portfolio_url else ""
     profile.education = "\n".join(_education_line(e) for e in facts.education)
     profile.companies = "\n".join(f"{c.role} at {c.name}" if c.role else c.name for c in facts.companies)
     profile.skills = "\n".join(s.name for s in facts.skills)
@@ -75,11 +78,15 @@ def save_manual(
     skills: Annotated[str, Form(description="Comma- or newline-separated")] = "",
     interests: Annotated[str, Form(description="Comma- or newline-separated")] = "",
     projects: Annotated[str, Form(description="One per line: Name | tech1, tech2")] = "",
+    github_url: Annotated[str, Form(description="https://github.com/<user>")] = "",
+    linkedin_url: Annotated[str, Form(description="https://www.linkedin.com/in/<id>")] = "",
+    portfolio_url: Annotated[str, Form(description="Personal site URL")] = "",
 ) -> ProfileFacts:
     try:
         facts = cv_extract.facts_from_manual(
             name=name, email=email, city=city, education=education, companies=companies,
             skills=skills, interests=interests, projects=projects,
+            github_url=github_url, linkedin_url=linkedin_url, portfolio_url=portfolio_url,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

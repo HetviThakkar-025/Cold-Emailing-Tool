@@ -7,7 +7,8 @@ EmailStatus = Literal["verified", "likely", "catch_all", "unknown"]
 OutreachStatus = Literal["drafted", "test_sent", "contacted", "replied", "no_reply", "meeting"]
 
 
-FactSource = Literal["cv", "manual"]
+# cv: text of the CV; cv_link: a hyperlink annotation in the CV PDF; manual: typed by the user
+FactSource = Literal["cv", "cv_link", "manual"]
 
 
 # ---------- Profile facts ----------
@@ -62,6 +63,9 @@ class ProfileFacts(BaseModel):
     name: ValueFact | None = None
     email: ValueFact | None = None
     city: ValueFact | None = None
+    github_url: ValueFact | None = None
+    linkedin_url: ValueFact | None = None
+    portfolio_url: ValueFact | None = None
     education: list[EducationFact] = Field(default_factory=list)
     companies: list[CompanyFact] = Field(default_factory=list)
     skills: list[SkillFact] = Field(default_factory=list)

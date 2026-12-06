@@ -27,7 +27,10 @@ class UserProfile(Base):
     skills: Mapped[str] = mapped_column(Text, default="")
     interests: Mapped[str] = mapped_column(Text, default="")
     city: Mapped[str] = mapped_column(String(120), default="")
-    raw_text: Mapped[str] = mapped_column(Text, default="")
+    raw_text: Mapped[str] = mapped_column(Text, default="")  # phone numbers removed
+    github_url: Mapped[str] = mapped_column(String(500), default="")
+    linkedin_url: Mapped[str] = mapped_column(String(500), default="")
+    portfolio_url: Mapped[str] = mapped_column(String(500), default="")
     # Full ProfileFacts JSON (with provenance); the columns above are flat summaries.
     facts_json: Mapped[str] = mapped_column(Text, default="")
 
