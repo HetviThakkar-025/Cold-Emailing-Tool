@@ -7,26 +7,64 @@ EmailStatus = Literal["verified", "likely", "catch_all", "unknown"]
 OutreachStatus = Literal["drafted", "test_sent", "contacted", "replied", "no_reply", "meeting"]
 
 
-def split_lines(value: str) -> list[str]:
-    return [v.strip() for v in value.splitlines() if v.strip()]
+FactSource = Literal["cv", "manual"]
 
 
-def join_lines(values: list[str]) -> str:
-    return "\n".join(v.strip() for v in values if v.strip())
+# ---------- Profile facts ----------
+# Every fact carries provenance: source_snippet is the exact line it came from
+# (a CV line, or the text the user typed). Downstream email generation only
+# uses facts that have a snippet.
+class ValueFact(BaseModel):
+    value: str
+    source_snippet: str | None = None
+    source: FactSource = "cv"
 
 
-# ---------- Profile ----------
-class ProfileIn(BaseModel):
-    education: list[str] = Field(default_factory=list)
-    companies: list[str] = Field(default_factory=list)
-    skills: list[str] = Field(default_factory=list)
-    interests: list[str] = Field(default_factory=list)
-    city: str = ""
+class EducationFact(BaseModel):
+    institution: str | None = None
+    degree: str | None = None
+    field: str | None = None
+    year: int | None = None
+    source_snippet: str | None = None
+    source: FactSource = "cv"
 
 
-class ProfileOut(ProfileIn):
-    id: int
-    raw_text: str = ""
+class CompanyFact(BaseModel):
+    name: str
+    role: str | None = None
+    source_snippet: str | None = None
+    source: FactSource = "cv"
+
+
+class SkillFact(BaseModel):
+    name: str
+    category: str | None = None
+    source_snippet: str | None = None
+    source: FactSource = "cv"
+
+
+class InterestFact(BaseModel):
+    name: str
+    source_snippet: str | None = None
+    source: FactSource = "cv"
+
+
+class ProjectFact(BaseModel):
+    name: str
+    tech: list[str] = Field(default_factory=list)
+    source_snippet: str | None = None
+    source: FactSource = "cv"
+
+
+class ProfileFacts(BaseModel):
+    name: ValueFact | None = None
+    email: ValueFact | None = None
+    city: ValueFact | None = None
+    education: list[EducationFact] = Field(default_factory=list)
+    companies: list[CompanyFact] = Field(default_factory=list)
+    skills: list[SkillFact] = Field(default_factory=list)
+    interests: list[InterestFact] = Field(default_factory=list)
+    projects: list[ProjectFact] = Field(default_factory=list)
 
 
 # ---------- Startups / founders ----------

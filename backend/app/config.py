@@ -9,7 +9,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT_DIR / ".env", extra="ignore")
 
-    database_url: str = f"sqlite:///{ROOT_DIR / 'backend' / 'app.db'}"
+    database_url: str = f"sqlite:///{(ROOT_DIR / 'backend' / 'app.db').as_posix()}"
     frontend_dist: Path = ROOT_DIR / "frontend" / "dist"
     cors_origins: str = "http://localhost:5173"
 

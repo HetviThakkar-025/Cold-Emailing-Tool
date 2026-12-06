@@ -3,16 +3,57 @@
 export type EmailStatus = "verified" | "likely" | "catch_all" | "unknown";
 export type OutreachStatus = "drafted" | "test_sent" | "contacted" | "replied" | "no_reply" | "meeting";
 
-export interface ProfileIn {
-  education: string[];
-  companies: string[];
-  skills: string[];
-  interests: string[];
-  city: string;
+// Every fact carries provenance: the exact CV line (or typed text) it came from.
+export type FactSource = "cv" | "manual";
+interface Provenance {
+  source_snippet: string | null;
+  source: FactSource;
 }
-export interface Profile extends ProfileIn {
-  id: number;
-  raw_text: string;
+export interface ValueFact extends Provenance {
+  value: string;
+}
+export interface EducationFact extends Provenance {
+  institution: string | null;
+  degree: string | null;
+  field: string | null;
+  year: number | null;
+}
+export interface CompanyFact extends Provenance {
+  name: string;
+  role: string | null;
+}
+export interface SkillFact extends Provenance {
+  name: string;
+  category: string | null;
+}
+export interface InterestFact extends Provenance {
+  name: string;
+}
+export interface ProjectFact extends Provenance {
+  name: string;
+  tech: string[];
+}
+export interface ProfileFacts {
+  name: ValueFact | null;
+  email: ValueFact | null;
+  city: ValueFact | null;
+  education: EducationFact[];
+  companies: CompanyFact[];
+  skills: SkillFact[];
+  interests: InterestFact[];
+  projects: ProjectFact[];
+}
+
+/** Form fields for POST /profile/manual. Multi-value fields use one line per item, columns split by "|". */
+export interface ManualProfileForm {
+  name?: string;
+  email?: string;
+  city?: string;
+  education?: string; // Institution | Degree | Field | Year
+  companies?: string; // Company | Role
+  skills?: string; // comma- or newline-separated
+  interests?: string; // comma- or newline-separated
+  projects?: string; // Name | tech1, tech2
 }
 
 export interface Startup {
@@ -90,9 +131,15 @@ export const api = {
   uploadCv(file: File) {
     const form = new FormData();
     form.append("file", file);
-    return request<Profile>("/profile/upload", { method: "POST", body: form });
+    return request<ProfileFacts>("/profile/upload", { method: "POST", body: form });
   },
-  saveProfile: (p: ProfileIn) => request<Profile>("/profile/manual", json("POST", p)),
+  saveProfile(fields: ManualProfileForm) {
+    const form = new FormData();
+    for (const [key, value] of Object.entries(fields)) {
+      if (value) form.append(key, value);
+    }
+    return request<ProfileFacts>("/profile/manual", { method: "POST", body: form });
+  },
   matches: () => request<Match[]>("/matches"),
   founder: (id: number) => request<FounderDetail>(`/founders/${id}`),
   generateEmail: (founder_id: number) => request<EmailDraft>("/emails/generate", json("POST", { founder_id })),

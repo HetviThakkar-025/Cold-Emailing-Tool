@@ -28,6 +28,8 @@ class UserProfile(Base):
     interests: Mapped[str] = mapped_column(Text, default="")
     city: Mapped[str] = mapped_column(String(120), default="")
     raw_text: Mapped[str] = mapped_column(Text, default="")
+    # Full ProfileFacts JSON (with provenance); the columns above are flat summaries.
+    facts_json: Mapped[str] = mapped_column(Text, default="")
 
 
 class Startup(Base):
