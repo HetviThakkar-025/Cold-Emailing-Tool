@@ -24,7 +24,9 @@ class EducationFact(BaseModel):
     institution: str | None = None
     degree: str | None = None
     field: str | None = None
-    year: int | None = None
+    year: int | None = None  # end_year when known, otherwise start_year
+    start_year: int | None = None
+    end_year: int | None = None  # None when ongoing ("Present")
     source_snippet: str | None = None
     source: FactSource = "cv"
 

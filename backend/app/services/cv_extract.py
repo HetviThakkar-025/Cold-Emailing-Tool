@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field as dc_field
 from functools import lru_cache
 from pathlib import Path
@@ -75,6 +76,7 @@ class _Term:
     canonical: str
     category: str | None
     length: int
+    generic: bool = False  # concept/phrase (e.g. "Machine Learning"), not a specific tool
 
 
 def _compile_terms(entries: list[dict]) -> list[_Term]:
@@ -82,6 +84,7 @@ def _compile_terms(entries: list[dict]) -> list[_Term]:
     for entry in entries:
         canonical = entry["name"]
         category = entry.get("category")
+        generic = bool(entry.get("generic", False))
         case_sensitive = set(entry.get("case_sensitive", []))
         insensitive = ({canonical, *entry.get("aliases", [])}) - case_sensitive
         variants = [(a, re.IGNORECASE) for a in insensitive] + [(a, 0) for a in case_sensitive]
@@ -91,7 +94,7 @@ def _compile_terms(entries: list[dict]) -> list[_Term]:
             strict = flags == 0 and len(alias) <= 3
             before = r"(?<![\w+#.\-])" if strict else r"(?<![\w+#.])"
             after = r"(?![\w+#&]|-\w)" if strict else r"(?![\w+#&])"
-            terms.append(_Term(re.compile(before + body + after, flags), canonical, category, len(alias)))
+            terms.append(_Term(re.compile(before + body + after, flags), canonical, category, len(alias), generic))
     terms.sort(key=lambda t: -t.length)  # longest alias wins on overlap
     return terms
 
@@ -159,10 +162,47 @@ def _is_city(text: str) -> bool:
 # --------------------------------------------------------------------------
 @dataclass
 class _Line:
-    raw: str  # exact CV line (stripped) -> used as source_snippet
+    raw: str  # CV line minus icon glyphs / link labels (wrapped lines joined) -> source_snippet
     text: str  # bullet removed, whitespace normalised -> used for parsing
     bullet: bool
     section: str = "header"
+    label: bool = False  # "Label: value" line, e.g. "Tech: Python, FastAPI"
+    from_heading: bool = False  # content that followed an inline heading ("Skills: ...")
+
+
+_LABEL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9 &/+.#()\-]{0,40}:\s*\S")
+
+# Icon fonts (FontAwesome etc.) extract as symbols such as "♂¶"; link buttons as "Source Code".
+_GLYPH_EXTRA = set("¶§†‡¤")
+_MARK = "\x00"
+_LABEL_UNAMBIGUOUS = re.compile(
+    r"\b(?:Source\s+Code|SOURCE\s+CODE|Live\s+Link|LIVE\s+LINK|Live\s+Demo|LIVE\s+DEMO)\b"
+)
+_AMBIGUOUS = r"(?:GitHub|LinkedIn|Demo)(?![\w./])"
+_SEPS = r"[|•·\x00]"
+# GitHub/LinkedIn/Demo are only labels when they sit between separators or icons.
+_LABEL_AMBIGUOUS = (
+    re.compile(rf"(?<={_SEPS})\s*{_AMBIGUOUS}\s*(?={_SEPS}|$)", re.IGNORECASE),
+    re.compile(rf"(?:^|(?<=\s))\s*{_AMBIGUOUS}\s*(?={_SEPS})", re.IGNORECASE),
+)
+
+
+def _is_glyph(ch: str) -> bool:
+    return ch in _GLYPH_EXTRA or unicodedata.category(ch) in ("So", "Co", "Cn", "Cs")
+
+
+def _clean(text: str) -> str:
+    """Remove icon glyph noise and link labels (GitHub, LinkedIn, Live Link, Source Code)."""
+    text = "".join(_MARK if _is_glyph(ch) else ch for ch in text)
+    text = _LABEL_UNAMBIGUOUS.sub(_MARK, text)
+    previous = None
+    while previous != text:
+        previous = text
+        for pattern in _LABEL_AMBIGUOUS:
+            text = pattern.sub(_MARK, text)
+    text = text.replace(_MARK, " ")
+    text = re.sub(r"(?:\s*\|\s*){2,}", " | ", text)
+    return re.sub(r"\s{2,}", " ", text).strip(" |")
 
 
 _BULLET_RE = re.compile(
@@ -247,10 +287,18 @@ def _prepare(text: str) -> list[_Line]:
     for raw in text.splitlines():
         raw = raw.strip()
         norm = _normalise(raw)
-        if not norm or re.fullmatch(r"[\W_]+", norm):
+        # Detect the bullet before glyph cleaning: many bullets (●, ➢, ✓) are symbols too.
+        m = _BULLET_RE.match(norm)
+        body = norm[m.end():] if m else norm
+        clean_text = _normalise(_clean(body))
+        if not clean_text or re.fullmatch(r"[\W_]+", clean_text):
             continue
-        stripped = _BULLET_RE.sub("", norm, count=1).strip()
-        lines.append(_Line(raw=raw, text=stripped or norm, bullet=stripped != norm))
+        raw_m = _BULLET_RE.match(raw)
+        prefix = raw[: raw_m.end()] if raw_m else ""
+        snippet = prefix + _clean(raw[len(prefix):])
+        lines.append(_Line(
+            raw=snippet, text=clean_text, bullet=m is not None, label=bool(_LABEL_RE.match(clean_text)),
+        ))
     return lines
 
 
@@ -262,9 +310,53 @@ def _sectionize(lines: list[_Line]) -> list[_Line]:
         if head:
             current, rest = head
             if rest:
-                out.append(_Line(raw=ln.raw, text=rest, bullet=False, section=current))
+                out.append(_Line(raw=ln.raw, text=rest, bullet=False, section=current, from_heading=True))
             continue
         ln.section = current
+        out.append(ln)
+    return out
+
+
+_CONNECTIVES = {
+    "and", "or", "with", "of", "to", "for", "in", "on", "using", "via", "the", "a", "an", "by",
+    "from", "into", "across", "including", "as", "at", "&", "that", "which", "while",
+}
+
+
+def _looks_like_entry_header(text: str) -> bool:
+    """A new job/project/degree line rather than the wrapped tail of a bullet."""
+    if re.search(r"\||\s[-–—]\s", text) or _YEAR_RE.search(text):
+        return True
+    words = text.split()
+    if text.endswith("."):
+        return False
+    if len(words) <= 6 and _ROLE_RE.search(text):
+        return True
+    return len(words) <= 5 and all(not w[0].isalpha() or w[0].isupper() for w in words)
+
+
+def _is_continuation(prev: _Line, ln: _Line) -> bool:
+    if ln.bullet or ln.label or ln.from_heading or prev.section != ln.section:
+        return False
+    tail = prev.text.rstrip()
+    last_word = tail.split()[-1].lower() if tail else ""
+    dangling = tail.endswith((",", "-", "/", "&", "(")) or last_word in _CONNECTIVES
+    if prev.bullet:
+        return dangling or not ln.text[0].isupper() or not _looks_like_entry_header(ln.text)
+    if prev.label:  # e.g. "Frameworks: React, Node," wrapping onto the next line
+        return dangling or ln.text[0].islower()
+    return False
+
+
+def _join_wrapped(lines: list[_Line]) -> list[_Line]:
+    """Merge PDF line-wraps into the bullet (or Label: line) they belong to."""
+    out: list[_Line] = []
+    for ln in lines:
+        if out and _is_continuation(out[-1], ln):
+            prev = out[-1]
+            prev.text = f"{prev.text} {ln.text}"
+            prev.raw = f"{prev.raw} {ln.raw}"
+            continue
         out.append(ln)
     return out
 
@@ -287,6 +379,30 @@ _DATE_RE = re.compile(
     re.IGNORECASE,
 )
 _DATE_ONLY_RE = re.compile(rf"(?:\s|\b{_MONTH}\b|\bto\b|\btill\b|\bfrom\b)+", re.IGNORECASE)
+_PRESENT_RE = re.compile(r"\b(?:present|current|ongoing|pursuing|till\s+date|to\s+date)\b", re.IGNORECASE)
+_LONE_MONTH_RE = re.compile(rf"\b{_MONTH}(?![A-Za-z])", re.IGNORECASE)
+
+
+def _strip_dates(text: str) -> str:
+    """Remove "Sept 2023 – Present", "2019 - 2023", "(Aug 2021)" and leftover joiners."""
+    text = re.sub(r"\([^)]*\)", " ", text)
+    text = _DATE_RE.sub(" ", text)
+    text = _PRESENT_RE.sub(" ", text)
+    text = _LONE_MONTH_RE.sub(" ", text)
+    text = re.sub(r"\s{2,}", " ", text).strip(" -\u2013\u2014,:;.()")
+    return re.sub(r"\s+(?:to|till|until|from)$", "", text, flags=re.IGNORECASE).strip(" -\u2013\u2014,:;.()")
+
+
+def _year_span(text: str) -> tuple[int | None, int | None]:
+    """(start_year, end_year). end_year is None for "… – Present"; a lone year is the end year."""
+    years = sorted({int(y) for y in _YEAR_RE.findall(text)})
+    if not years:
+        return None, None
+    if _PRESENT_RE.search(text):
+        return years[0], None
+    if len(years) == 1:
+        return None, years[0]
+    return years[0], years[-1]
 _SEP_RE = re.compile(r"\s*[|,·•]\s*|\s+[-–—]\s+|\s*[–—]\s*")
 _SEGMENT_RE = re.compile(r"\s*\|\s*|\s+[-–—]\s+|\s*[–—]\s*")
 _NOT_COMPANY = {
@@ -421,7 +537,7 @@ def _degree_and_field(segment: str) -> tuple[str, str | None] | None:
     candidate = candidate.split(",")[0]
     candidate = re.split(r"\s+(?:from|at)\s+", candidate)[0]
     candidate = re.split(r"\b(?:CGPA|GPA|CPI|SGPA|Percentage|Grade)\b|\d+(?:\.\d+)?\s*%", candidate, flags=re.IGNORECASE)[0]
-    candidate = _YEAR_RE.sub("", re.sub(r"\([^)]*\)", "", candidate)).strip(" -–—,:;.()")
+    candidate = _strip_dates(candidate)
     field_name = candidate if candidate and not _INSTITUTION_RE.search(candidate) and len(candidate.split()) <= 6 else None
     return degree, field_name
 
@@ -438,8 +554,7 @@ def _find_institution(text: str) -> str | None:
                 candidate = m.group(1).strip()
             if not _INSTITUTION_RE.search(candidate):
                 continue
-            candidate = re.sub(r"\([^)]*\d[^)]*\)", "", candidate)
-            candidate = _YEAR_RE.sub("", candidate).strip(" -–—,:;")
+            candidate = _strip_dates(candidate)
             if i + 1 < len(parts) and _is_city(parts[i + 1]):
                 candidate += ", " + parts[i + 1]
             return candidate
@@ -459,8 +574,8 @@ class _EduDraft:
     institution: str | None = None
     degree: str | None = None
     field: str | None = None
-    year: int | None = None
     lines: list[str] = dc_field(default_factory=list)
+    date_text: list[str] = dc_field(default_factory=list)
 
 
 def _extract_education(lines: list[_Line]) -> list[EducationFact]:
@@ -468,8 +583,8 @@ def _extract_education(lines: list[_Line]) -> list[EducationFact]:
     for ln in lines:
         inst = _find_institution(ln.text)
         degree, field_name = _find_degree(ln.text)
-        years = [int(y) for y in _YEAR_RE.findall(ln.text)]
-        if not (inst or degree or years):
+        has_dates = bool(_YEAR_RE.search(ln.text) or _PRESENT_RE.search(ln.text))
+        if not (inst or degree or has_dates):
             continue
         cur = drafts[-1] if drafts else None
         if cur is None or (inst and cur.institution) or (degree and cur.degree and not inst):
@@ -480,17 +595,20 @@ def _extract_education(lines: list[_Line]) -> list[EducationFact]:
         if degree:
             cur.degree = degree
             cur.field = field_name or cur.field
-        if years:
-            cur.year = max(years + ([cur.year] if cur.year else []))
+        if has_dates:
+            cur.date_text.append(ln.text)
         cur.lines.append(ln.raw)
-    return [
-        EducationFact(
-            institution=d.institution, degree=d.degree, field=d.field, year=d.year,
+    facts = []
+    for d in drafts:
+        if not (d.institution or d.degree):
+            continue
+        start, end = _year_span(" ".join(d.date_text))
+        facts.append(EducationFact(
+            institution=d.institution, degree=d.degree, field=d.field,
+            year=end or start, start_year=start, end_year=end,
             source_snippet="\n".join(d.lines),
-        )
-        for d in drafts
-        if d.institution or d.degree
-    ]
+        ))
+    return facts
 
 
 # ---- Experience ----
@@ -554,75 +672,152 @@ _TECH_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 _PROJECT_NAME_SPLIT = re.compile(r"\s*\|\s*|\s+[-–—:]\s+|\s*[–—(:]\s*")
+_TRAILING_LINK_LABEL = re.compile(
+    r"(?:\s*[|•·:\-–—]\s*|\s+)(?:Source\s*Code|Live\s*Link|Live\s*Demo|GitHub|Demo)\s*$",
+    re.IGNORECASE,
+)
 
 
 def _project_name(text: str) -> str | None:
     text = _LINK_RE.sub("", text).strip()
-    name = _PROJECT_NAME_SPLIT.split(text, maxsplit=1)[0].strip(" -–—:|")
+    name = _PROJECT_NAME_SPLIT.split(text, maxsplit=1)[0]
+    previous = None
+    while previous != name:  # "DocQA Source Code Live Link" -> "DocQA"
+        previous = name
+        name = _TRAILING_LINK_LABEL.sub("", name).strip(" -–—:|")
     if not name or len(name.split()) > 8 or not re.search(r"[A-Za-z]", name):
+        return None
+    if re.fullmatch(r"(?:Source\s*Code|Live\s*Link|Live\s*Demo|GitHub|Demo)", name, re.IGNORECASE):
         return None
     return name
 
 
+def _specific_skills(text: str) -> list[_Term]:
+    """Specific tools named in free text. Generic phrases ("machine learning", "AI agents") are ignored."""
+    return [t for t in _unique(_find(_skill_terms(), text)) if not t.generic]
+
+
+def _list_items(text: str) -> list[str]:
+    """Split "a, b (c, d); e" on separators outside parentheses."""
+    items, buf, depth = [], [], 0
+    for ch in text:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        if depth == 0 and ch in ",;|•·":
+            items.append("".join(buf))
+            buf = []
+            continue
+        buf.append(ch)
+    items.append("".join(buf))
+    return [i.strip(" .-–—:") for i in items if i.strip(" .-–—:")]
+
+
+def _canonical_items(text: str) -> list[tuple[str, str | None]]:
+    """Every listed item: (canonical name, category) if known, else (item as typed, None)."""
+    out: list[tuple[str, str | None]] = []
+    for item in _list_items(text):
+        terms = _unique(_find(_skill_terms(), item))
+        found = [(t.canonical, t.category) for t in terms] or [(item, None)]
+        for name, category in found:
+            if name.lower() not in {n.lower() for n, _ in out}:
+                out.append((name, category))
+    return out
+
+
+@dataclass
+class _ProjectDraft:
+    name: str
+    header: str
+    inferred: list[str] = dc_field(default_factory=list)
+    inferred_lines: list[str] = dc_field(default_factory=list)
+    tech_line: list[str] | None = None  # set when the project has an explicit "Tech:" line
+    tech_lines: list[str] = dc_field(default_factory=list)
+
+
 def _extract_projects(lines: list[_Line]) -> list[ProjectFact]:
-    drafts: list[dict] = []
-    cur: dict | None = None
+    drafts: list[_ProjectDraft] = []
+    cur: _ProjectDraft | None = None
     for ln in lines:
-        is_tech_line = bool(_TECH_LINE_RE.match(ln.text))
-        name = None if is_tech_line else _project_name(ln.text)
-        starts_project = name is not None and (
-            (not ln.bullet and not _is_description(ln.text)) or cur is None
-        )
-        if starts_project:
-            cur = {"name": name, "tech": [], "lines": [ln.raw]}
+        tech_m = _TECH_LINE_RE.match(ln.text)
+        if tech_m:
+            if cur is not None:
+                cur.tech_line = cur.tech_line or []
+                for name, _ in _canonical_items(ln.text[tech_m.end():]):
+                    if name not in cur.tech_line:
+                        cur.tech_line.append(name)
+                cur.tech_lines.append(ln.raw)
+            continue
+        name = _project_name(ln.text)
+        if name is not None and ((not ln.bullet and not _is_description(ln.text)) or cur is None):
+            cur = _ProjectDraft(name=name, header=ln.raw)
             drafts.append(cur)
-            for tech in match_skills(ln.text):
-                if tech not in cur["tech"]:
-                    cur["tech"].append(tech)
+            cur.inferred = [t.canonical for t in _specific_skills(ln.text)]
             continue
         if cur is None:
             continue
-        techs = [t for t in match_skills(ln.text) if t not in cur["tech"]]
-        if techs:
-            cur["tech"].extend(techs)
-            cur["lines"].append(ln.raw)
-    return [
-        ProjectFact(name=d["name"], tech=d["tech"], source_snippet="\n".join(d["lines"]))
-        for d in drafts
-    ]
+        new = [t.canonical for t in _specific_skills(ln.text) if t.canonical not in cur.inferred]
+        if new:
+            cur.inferred.extend(new)
+            cur.inferred_lines.append(ln.raw)
+
+    facts = []
+    for d in drafts:
+        # An explicit Tech line is authoritative; bullet inference is only a fallback.
+        if d.tech_line is not None:
+            tech, extra = d.tech_line, d.tech_lines
+        else:
+            tech, extra = d.inferred, d.inferred_lines
+        facts.append(ProjectFact(name=d.name, tech=tech, source_snippet="\n".join([d.header, *extra])))
+    return facts
 
 
 # ---- Skills ----
+_CONTACT_RE = re.compile(r"@|\+?\d[\d\s\-]{8,}\d|linkedin|github\.com", re.IGNORECASE)
+
+
 def _extract_skills(lines: list[_Line]) -> list[SkillFact]:
-    # Skills section first so its lines win as provenance, then the rest of the CV.
-    ordered = _in(lines, "skills") + [ln for ln in lines if ln.section != "skills"]
     seen: set[str] = set()
     out: list[SkillFact] = []
-    for ln in ordered:
-        for term in _unique(_find(_skill_terms(), ln.text)):
-            if term.canonical in seen:
-                continue
-            seen.add(term.canonical)
-            out.append(SkillFact(name=term.canonical, category=term.category, source_snippet=ln.raw))
+
+    def add(name: str, category: str | None, snippet: str) -> None:
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            out.append(SkillFact(name=name, category=category, source_snippet=snippet))
+
+    # 1. Skills section: keep every listed item ("Category: a, b, c" or plain lists).
+    for ln in _in(lines, "skills"):
+        body = ln.text
+        is_label = bool(_LABEL_RE.match(body))
+        if is_label:
+            body = body.split(":", 1)[1]
+        items = _list_items(body)
+        if is_label or len(items) >= 2:
+            for name, category in _canonical_items(body):
+                if category is None and (len(name.split()) > 5 or not re.search(r"[A-Za-z]", name)):
+                    continue
+                add(name, category or "other", ln.raw)
+        else:
+            for term in _unique(_find(_skill_terms(), body)):
+                add(term.canonical, term.category, ln.raw)
+
+    # 2. Experience/project lines: specific tool names only, never the header/contact lines.
+    for ln in lines:
+        if ln.section not in ("experience", "projects") or _CONTACT_RE.search(ln.text):
+            continue
+        for term in _specific_skills(ln.text):
+            add(term.canonical, term.category, ln.raw)
     return out
 
 
 # ---- Interests ----
-def _split_items(text: str) -> list[str]:
-    items = []
-    for item in re.split(r"[,;|•·]", text):
-        item = item.strip(" .-–—:")
-        if item and len(item.split()) <= 6:
-            items.append(item)
-    return items
-
-
 def _extract_interests(lines: list[_Line]) -> list[InterestFact]:
     seen: set[str] = set()
     out: list[InterestFact] = []
     for ln in lines:
-        for item in _split_items(ln.text):
-            if item.lower() not in seen:
+        for item in _list_items(ln.text):
+            if len(item.split()) <= 6 and item.lower() not in seen:
                 seen.add(item.lower())
                 out.append(InterestFact(name=item, source_snippet=ln.raw))
     return out
@@ -632,7 +827,7 @@ def _extract_interests(lines: list[_Line]) -> list[InterestFact]:
 # Public entry points
 # --------------------------------------------------------------------------
 def parse_profile(text: str) -> ProfileFacts:
-    lines = _sectionize(_prepare(text))
+    lines = _join_wrapped(_sectionize(_prepare(text)))
     return ProfileFacts(
         name=_extract_name(_in(lines, "header")),
         email=_extract_email(lines),
@@ -659,7 +854,7 @@ def facts_from_manual(
     """Build ProfileFacts from form text. The snippet is exactly what the user typed.
 
     Line formats (fields separated by '|', trailing fields optional):
-      education:  Institution | Degree | Field | Year
+      education:  Institution | Degree | Field | Years ("2024", "2020 - 2024", "2023 - Present")
       companies:  Company | Role
       projects:   Name | tech1, tech2
       skills / interests: comma- or newline-separated
@@ -691,10 +886,10 @@ def facts_from_manual(
 
     for line in lines(education):
         inst, degree, field_name, year = cols(line, 4)
-        year_match = _YEAR_RE.search(year or "")
+        start, end = _year_span(year or "")
         facts.education.append(EducationFact(
             institution=inst, degree=degree, field=field_name,
-            year=int(year_match.group(0)) if year_match else None,
+            year=end or start, start_year=start, end_year=end,
             source_snippet=line, source="manual",
         ))
 
@@ -707,7 +902,7 @@ def facts_from_manual(
     for item in items(skills):
         # Known skills are normalised to canonical names; anything else is kept as typed.
         terms = _unique(_find(_skill_terms(), item))
-        found = [(t.canonical, t.category) for t in terms] or [(item, None)]
+        found = [(t.canonical, t.category) for t in terms] or [(item, "other")]
         for skill_name, category in found:
             if skill_name.lower() not in seen_skills:
                 seen_skills.add(skill_name.lower())

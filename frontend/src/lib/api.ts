@@ -16,7 +16,9 @@ export interface EducationFact extends Provenance {
   institution: string | null;
   degree: string | null;
   field: string | null;
-  year: number | null;
+  year: number | null; // end_year when known, otherwise start_year
+  start_year: number | null;
+  end_year: number | null; // null when ongoing ("Present")
 }
 export interface CompanyFact extends Provenance {
   name: string;
