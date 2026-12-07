@@ -15,7 +15,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from ..models import Founder, Startup
 from ..schemas import EducationFact, ProfileFacts
-from .cv_extract import match_city
+from .cv_extract import match_city, match_skills
 
 # Points per signal. ASSUMPTIONS, not measured: hand-picked so a shared college or past
 # employer outranks a shared city, and topical fit sits in between. Revisit with reply data.
@@ -289,6 +289,30 @@ def startup_text(startup: Startup) -> str:
     return " ".join(p for p in (startup.description, startup.sector) if p)
 
 
+_ACRONYMS = {"ai", "ml", "nlp", "llm", "api", "sdk", "gpu", "ui", "ux", "iot", "ocr", "rag", "saas", "erp", "crm",
+             "kyc", "upi", "emr", "ev", "b2b", "gis", "sql", "aws", "ci", "cd", "ar", "vr", "hr"}
+
+
+def _letters(text: str) -> str:
+    return re.sub(r"[^a-z0-9+#]", "", text.lower())
+
+
+def display_term(term: str) -> str:
+    """A lowercase TF-IDF term as people write it: "ci cd" -> "CI/CD", "llms" -> "LLMs", "ai" -> "AI"."""
+    for skill in match_skills(term):
+        if _letters(skill) == _letters(term):
+            return skill
+
+    def word(w: str) -> str:
+        if w in _ACRONYMS:
+            return w.upper()
+        if w.endswith("s") and w[:-1] in _ACRONYMS:
+            return w[:-1].upper() + "s"
+        return w
+
+    return " ".join(word(w) for w in term.split())
+
+
 class DomainFit:
     """TF-IDF over all startup texts plus the profile text, fitted once per ranking."""
 
@@ -334,6 +358,7 @@ class DomainFit:
 
     def reason(self, startup: Startup) -> Reason | None:
         cosine, terms = self.score(startup)
+        shown = [display_term(t) for t in terms]
         if cosine < DOMAIN_FIT_MIN or not terms:
             return None
         snippets: list[str] = []
@@ -347,8 +372,8 @@ class DomainFit:
             fields.append(f"startup.description: {startup.description}")
         if startup.sector:
             fields.append(f"startup.sector: {startup.sector}")
-        return Reason("domain_fit", f"Domain fit: {', '.join(terms[:3])}", " | ".join(snippets[:3]),
-                      "; ".join(fields), startup.source_url, round(points, 1), terms, value=", ".join(terms),
+        return Reason("domain_fit", f"Domain fit: {', '.join(shown[:3])}", " | ".join(snippets[:3]),
+                      "; ".join(fields), startup.source_url, round(points, 1), terms, value=", ".join(shown),
                       snippets=snippets[:3])
 
 

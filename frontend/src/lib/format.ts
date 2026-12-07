@@ -1,4 +1,4 @@
-import type { EmailStatus, OutreachStatus } from "@/lib/api";
+import type { EmailStatus, OutreachStatus, Reason } from "@/lib/api";
 
 export const WORD_MIN = 90;
 export const WORD_MAX = 130;
@@ -12,9 +12,9 @@ export const EMAIL_STATUS_LABEL: Record<EmailStatus, string> = {
 
 export const EMAIL_STATUS_HELP: Record<EmailStatus, string> = {
   verified: "Printed on the company's own page",
-  likely: "Pattern evidence from the company's domain",
-  catch_all: "Domain accepts any address, so it can't be confirmed",
-  unknown: "A guess with no evidence",
+  likely: "Pattern-based, not verified. Confirm before sending.",
+  catch_all: "Domain accepts any address, so it can't be confirmed. Confirm before sending.",
+  unknown: "Guess with no evidence. Confirm before sending.",
 };
 
 export const OUTREACH_STATUSES: OutreachStatus[] = ["drafted", "test_sent", "contacted", "replied", "meeting", "no_reply"];
@@ -60,4 +60,16 @@ export function hostOf(url: string): string {
   } catch {
     return url;
   }
+}
+
+/**
+ * Chip text naming the specific reason: domain fit shows the shared terms ("Shares: NLP, LLMs");
+ * every other reason already carries its specifics in its label ("Same city: Ahmedabad").
+ */
+export function reasonChip(r: Reason): string {
+  if (r.type === "domain_fit") {
+    const terms = (r.value || r.terms.join(", ")).split(", ").filter(Boolean).slice(0, 2);
+    if (terms.length) return `Shares: ${terms.join(", ")}`;
+  }
+  return r.label;
 }

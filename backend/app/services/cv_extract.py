@@ -827,16 +827,19 @@ def _parse_job(text: str) -> tuple[str | None, str | None]:
 
 def _extract_companies(lines: list[_Line]) -> list[CompanyFact]:
     out: list[CompanyFact] = []
-    seen: set[tuple[str, str]] = set()
+    seen: dict[tuple[str, str], CompanyFact] = {}
     pending: _Line | None = None  # a bare "Company" line waiting for its role line
+    current: CompanyFact | None = None  # the job that following bullets describe
 
     def emit(name: str | None, role: str | None, snippet: str) -> None:
+        nonlocal current
         if not name:
             return
         key = (name.lower(), (role or "").lower())
         if key not in seen:
-            seen.add(key)
-            out.append(CompanyFact(name=name, role=role, source_snippet=snippet))
+            seen[key] = CompanyFact(name=name, role=role, source_snippet=snippet)
+            out.append(seen[key])
+        current = seen[key]
 
     def flush_pending() -> None:
         if pending is not None:
@@ -849,6 +852,8 @@ def _extract_companies(lines: list[_Line]) -> list[CompanyFact]:
             if ln.bullet:
                 flush_pending()
             pending = None
+            if current is not None and text and text not in current.details:
+                current.details.append(text)
             continue
         if _ROLE_RE.search(text) or re.search(r"\s(?:at|@)\s", text) or "|" in text:
             company, role = _parse_job(text)
@@ -935,6 +940,7 @@ class _ProjectDraft:
     inferred_lines: list[str] = dc_field(default_factory=list)
     tech_line: list[str] | None = None  # set when the project has an explicit "Tech:" line
     tech_lines: list[str] = dc_field(default_factory=list)
+    details: list[str] = dc_field(default_factory=list)  # description bullets, as written
 
 
 def _extract_projects(lines: list[_Line]) -> list[ProjectFact]:
@@ -958,6 +964,8 @@ def _extract_projects(lines: list[_Line]) -> list[ProjectFact]:
             continue
         if cur is None:
             continue
+        if ln.text and ln.text not in cur.details:
+            cur.details.append(ln.text)
         new = [t.canonical for t in _specific_skills(ln.text) if t.canonical not in cur.inferred]
         if new:
             cur.inferred.extend(new)
@@ -970,7 +978,8 @@ def _extract_projects(lines: list[_Line]) -> list[ProjectFact]:
             tech, extra = d.tech_line, d.tech_lines
         else:
             tech, extra = d.inferred, d.inferred_lines
-        facts.append(ProjectFact(name=d.name, tech=tech, source_snippet="\n".join([d.header, *extra])))
+        facts.append(ProjectFact(name=d.name, tech=tech, details=d.details,
+                                 source_snippet="\n".join([d.header, *extra])))
     return facts
 
 
@@ -1061,8 +1070,8 @@ def facts_from_manual(
 
     Line formats (fields separated by '|', trailing fields optional):
       education:  Institution | Degree | Field | Years ("2024", "2020 - 2024", "2023 - Present")
-      companies:  Company | Role
-      projects:   Name | tech1, tech2
+      companies:  Company | Role | what you did (several items split by ';')
+      projects:   Name | tech1, tech2 | what it does / what you did (split by ';')
       skills / interests / activities: comma- or newline-separated
       hometown: a city name (normalised like city)
       github_url: github.com/<user>; linkedin_url: linkedin.com/in/<id>; portfolio_url: any http(s) URL
@@ -1123,10 +1132,14 @@ def facts_from_manual(
             source_snippet=line, source="manual",
         ))
 
+    def details(text: str | None) -> list[str]:
+        return [d.strip() for d in (text or "").split(";") if d.strip()]
+
     for line in lines(companies):
-        company, role = cols(line, 2)
+        company, role, did = cols(line, 3)
         if company:
-            facts.companies.append(CompanyFact(name=company, role=role, source_snippet=line, source="manual"))
+            facts.companies.append(CompanyFact(name=company, role=role, details=details(did),
+                                               source_snippet=line, source="manual"))
 
     seen_skills: set[str] = set()
     for item in items(skills):
@@ -1145,7 +1158,7 @@ def facts_from_manual(
             facts.interests.append(InterestFact(name=item, source_snippet=item, source="manual"))
 
     for line in lines(projects):
-        project_name, tech_text = cols(line, 2)
+        project_name, tech_text, did = cols(line, 3)
         if not project_name:
             continue
         tech: list[str] = []
@@ -1153,7 +1166,8 @@ def facts_from_manual(
             for t in match_skills(item) or [item]:
                 if t not in tech:
                     tech.append(t)
-        facts.projects.append(ProjectFact(name=project_name, tech=tech, source_snippet=line, source="manual"))
+        facts.projects.append(ProjectFact(name=project_name, tech=tech, details=details(did),
+                                          source_snippet=line, source="manual"))
 
     seen_activities: set[str] = set()
     for item in items(activities):

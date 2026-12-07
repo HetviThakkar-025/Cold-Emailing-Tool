@@ -26,6 +26,7 @@ export interface EducationFact extends Provenance {
 export interface CompanyFact extends Provenance {
   name: string;
   role: string | null;
+  details: string[]; // exact CV bullet lines (or typed text) describing what you did
 }
 export interface SkillFact extends Provenance {
   name: string;
@@ -41,6 +42,7 @@ export interface ActivityFact extends Provenance {
 export interface ProjectFact extends Provenance {
   name: string;
   tech: string[];
+  details: string[]; // exact CV lines (or typed text) describing what you did
 }
 export interface ProfileFacts {
   name: ValueFact | null;
@@ -184,7 +186,16 @@ export type UnsupportedKind =
   | "cgpa"
   | "phone"
   | "product_claim"
-  | "cliche";
+  | "cliche"
+  | "time"; // a time word ("recently", "last month") with no dated fact behind it
+
+/** A "Facts used" chip: de-duplicated, no plain name chips, labelled by type. */
+export interface FactUsed {
+  label: string; // "Your skill", "Your project", "Founder role", "Startup sector", ...
+  value: string;
+  source: string;
+  source_url: string | null;
+}
 
 export interface Unsupported {
   text: string;
@@ -199,6 +210,7 @@ export interface EmailDraft {
   email_body: string;
   word_count: number;
   claims: Claim[];
+  facts_used: FactUsed[];
   faithful: boolean;
   unsupported: Unsupported[];
   to_email: string | null; // founder address on record; never used by test-send
@@ -219,6 +231,7 @@ export interface Followup {
   followup_subject: string;
   followup_body: string;
   claims: Claim[];
+  facts_used: FactUsed[];
   faithful: boolean;
   unsupported: Unsupported[];
   follow_up_due: string | null;

@@ -684,3 +684,28 @@ def test_manual_hometown_and_activities_carry_snippets():
     assert [(a.name, a.source_snippet, a.source) for a in facts.activities] == [
         ("Robotics club", "Robotics club", "manual"), ("Chess", "Chess", "manual"),
     ]
+
+
+def test_cv_keeps_what_you_did_lines_as_details(sample):
+    _, facts = sample
+    acme = facts.companies[0]
+    assert acme.details == [
+        "Built REST APIs in FastAPI and Postgres for warehouse telemetry",
+        "Reduced dashboard load time by 40% using React and Redis caching",
+    ]
+    assert facts.projects[0].details == ["Ranked job posts against CVs using TF-IDF"]
+    # tech lines are not details
+    assert not any(d.lower().startswith("tech") for p in facts.projects for d in p.details)
+
+
+def test_manual_third_column_becomes_details():
+    facts = facts_from_manual(
+        name="Priya Sharma",
+        companies="Acme Robotics | SWE Intern | Built REST APIs in FastAPI; Cut build time by half",
+        projects="Fix My City | Python, NLP | Trained NLP models to summarise citizen reports and detect spam\n"
+                 "Old Site | HTML",
+    )
+    assert facts.companies[0].details == ["Built REST APIs in FastAPI", "Cut build time by half"]
+    assert facts.projects[0].details == ["Trained NLP models to summarise citizen reports and detect spam"]
+    assert facts.projects[0].tech == ["Python", "NLP"]
+    assert facts.projects[1].details == []

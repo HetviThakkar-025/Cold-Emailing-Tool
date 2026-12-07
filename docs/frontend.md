@@ -18,17 +18,17 @@ The screens (`src/pages`):
   - Continue saves through `PUT /api/profile`. "Delete my data" calls `DELETE /api/me`.
 - **People (`/people`)**:
   - The ranked list from `GET /api/matches`, with server-side search, sector, city and email-status filters and client-side sorting.
-  - Each row has a connection chip (the strongest reason) and an email badge with a legend.
+  - Each row has a connection chip naming the specific reason ("Shares: NLP, LLMs", "Same city: Ahmedabad"), a smaller chip for a second reason, and an email badge with a legend.
   - Checkboxes feed a sticky bulk bar whose "Generate emails" button calls `POST /api/emails/generate` and opens Emails with those drafts.
   - Clicking a row opens `/people/:id`.
 - **Founder drawer**: details, startup description, source links with primary/secondary badges, "Why relevant" (each reason with its "you" snippet, "them" field and source URL), and ranked email candidates. Unverified addresses carry a warning. A Draft email button is included.
 - **Emails (`/emails`)**:
   - A split pane with a subject and body editor, a live word count and a faithfulness badge.
-  - "Check" calls `POST /api/emails/check` and lists unsupported claims inline as warnings that never block. "Facts used" chips show each claim's source on hover.
+  - "Check" calls `POST /api/emails/check` and lists unsupported claims inline as warnings that never block. "Facts used" chips come from the server's `facts_used` (de-duplicated, no plain name chips, each labelled by type, such as "Your project" or "Founder role") and show their source on hover.
   - Save, Send test to myself (with the SMTP-not-configured message), Mark as contacted, and prev/next navigation.
 - **Tracker (`/tracker`)**:
   - A stats strip and a six-column board where a status dropdown moves cards.
-  - Each card has notes saved on blur and a follow-up due or overdue badge.
+  - Each card has notes ("Saved when you click away") and a follow-up due or overdue badge. The six columns fit at 1280px; narrower windows scroll the board, with a visible hint.
   - "Draft follow-up" calls `POST /api/emails/followup`.
 
 Data flow:
@@ -37,6 +37,8 @@ Data flow:
 - `src/lib/queries.ts` holds the React Query hooks and cache keys:
   - Saving the profile invalidates matches.
   - Generating emails or patching outreach invalidates the outreach list.
-  - The generator's claims are kept per outreach id in sessionStorage, so the Emails screen can show "Facts used".
+  - The generator's output (claims and `facts_used`) is kept per outreach id in sessionStorage, so the Emails screen can show "Facts used".
 - 4xx errors are not retried. A 409 from matches means there is no profile yet, and the screens turn it into a "go to Profile" empty state.
 - The dev server proxies `/api` to `127.0.0.1:8000`. In production FastAPI serves `frontend/dist` with an SPA fallback, so deep links such as `/people/12` work.
+
+Layout: there is no fixed minimum width. Emails stacks its draft and recipient panes below 1280px, grid children use `min-w-0`, and closed tooltips use `display: none` so they never widen the page.

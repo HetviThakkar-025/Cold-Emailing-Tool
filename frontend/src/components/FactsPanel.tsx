@@ -17,6 +17,11 @@ function provenance(p: Provenance): string {
 }
 
 const manual = (snippet: string): Provenance => ({ source: "manual", source_snippet: snippet });
+/** "What you did" lines: one per ";" in the edit box. The email's proof sentence is written from these. */
+const splitDetails = (text: string | undefined) => (text ?? "").split(";").map((d) => d.trim()).filter(Boolean);
+const joinDetails = (details: string[]) => details.join("; ");
+const withDetails = (lead: string | undefined, details: string[]) =>
+  [lead, ...details].filter(Boolean).join(" · ") || undefined;
 
 type Field = { key: string; label: string; value: string };
 
@@ -169,22 +174,25 @@ export function FactsPanel({ facts, onChange }: { facts: ProfileFacts; onChange:
           <FactRow
             key={i}
             text={c.name}
-            detail={c.role ?? undefined}
+            detail={withDetails(c.role ?? undefined, c.details)}
             prov={c}
             fields={[
               { key: "name", label: "Company", value: c.name },
               { key: "role", label: "Role", value: c.role ?? "" },
+              { key: "details", label: "What you did (separate with ;)", value: joinDetails(c.details) },
             ]}
-            onSave={(v) =>
-              v.name &&
+            onSave={(v) => {
+              if (!v.name) return;
+              const details = splitDetails(v.details);
               set({
                 companies: replace(facts.companies, i, {
                   name: v.name,
                   role: v.role || null,
-                  ...manual([v.name, v.role].filter(Boolean).join(" | ")),
+                  details,
+                  ...manual([v.name, v.role ?? "", joinDetails(details)].filter(Boolean).join(" | ")),
                 }),
-              })
-            }
+              });
+            }}
             onRemove={() => set({ companies: without(facts.companies, i) })}
           />
         ))}
@@ -208,16 +216,25 @@ export function FactsPanel({ facts, onChange }: { facts: ProfileFacts; onChange:
           <FactRow
             key={i}
             text={p.name}
-            detail={p.tech.join(", ")}
+            detail={withDetails(p.tech.join(", "), p.details)}
             prov={p}
             fields={[
               { key: "name", label: "Project name", value: p.name },
               { key: "tech", label: "Tech, comma-separated", value: p.tech.join(", ") },
+              { key: "details", label: "What you did (separate with ;)", value: joinDetails(p.details) },
             ]}
             onSave={(v) => {
               if (!v.name) return;
-              const tech = v.tech.split(",").map((t) => t.trim()).filter(Boolean);
-              set({ projects: replace(facts.projects, i, { name: v.name, tech, ...manual(`${v.name} | ${tech.join(", ")}`) }) });
+              const tech = (v.tech ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+              const details = splitDetails(v.details);
+              set({
+                projects: replace(facts.projects, i, {
+                  name: v.name,
+                  tech,
+                  details,
+                  ...manual([v.name, tech.join(", "), joinDetails(details)].join(" | ").replace(/( \| )+$/, "")),
+                }),
+              });
             }}
             onRemove={() => set({ projects: without(facts.projects, i) })}
           />

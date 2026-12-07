@@ -152,15 +152,19 @@ def test_startup_statements_come_from_stored_fields():
     for c in draft.claims:
         if c.fact_type.startswith("startup."):
             column = c.fact_type.split(".", 1)[1]
-            assert c.fact_ref == stored[column]
+            if column == "description":  # a short noun phrase taken from the stored description
+                assert c.fact_ref.lower() in stored[column].lower()
+            else:
+                assert c.fact_ref == stored[column]
             assert c.source == f"startup.{column}: {stored[column]}"
             assert c.source_url == founder.startup.source_url
 
 
-def test_description_sentence_quotes_the_stored_description():
+def test_description_is_a_short_phrase_not_the_pasted_description():
     founder = make_founder(city=None, startup_city="Delhi", sector="Fintech")
     draft, _ = draft_for(founder)
-    assert "builds speech recognition and voice agents for Indian languages." in draft.body
+    assert "speech recognition and voice agents for Indian languages" in draft.body
+    assert "Builds speech recognition and voice agents for Indian languages." not in draft.body
 
 
 # ---------------------------------------------------------------- claims
@@ -327,6 +331,10 @@ def test_generate_saves_drafts_with_claims(client):
         assert d["claims"] and all(cl["source"] for cl in d["claims"])
         assert email_gen.WORD_MIN <= d["word_count"] <= email_gen.WORD_MAX
         assert {"to_email", "email_status", "email_confidence"} <= set(d)
+        chips = d["facts_used"]
+        assert chips and all({"label", "value", "source"} <= set(f) for f in chips)
+        assert len({(f["label"], f["value"].lower()) for f in chips}) == len(chips)
+        assert "Mira Test" not in {f["value"] for f in chips}
     outreach = c.get("/api/outreach").json()
     assert sorted(o["id"] for o in outreach) == sorted(d["outreach_id"] for d in drafts)
     assert {o["status"] for o in outreach} == {"drafted"}
@@ -357,6 +365,10 @@ def test_check_endpoint_warns_but_never_blocks(client):
     assert body["faithful"] is False
     assert {"cgpa", "number", "name"} <= {u["kind"] for u in body["unsupported"]}
     assert any("Initech" in w for w in body["warnings"])
+    timed = c.post("/api/emails/check", json={"text": draft["email_body"] + "\nI shipped it last month.",
+                                              "founder_id": ids[0]}).json()
+    assert "time" in {u["kind"] for u in timed["unsupported"]}
+    assert any("time word" in w for w in timed["warnings"])
     # the edited text can still be saved
     patched = c.patch("/api/outreach", json={"id": draft["outreach_id"], "email_body": edited})
     assert patched.status_code == 200

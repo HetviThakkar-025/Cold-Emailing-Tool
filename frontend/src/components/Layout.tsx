@@ -13,7 +13,7 @@ const NAV = [
 
 export function Layout() {
   return (
-    <div className="flex h-full min-w-[1024px]">
+    <div className="flex h-full min-w-0">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2"
@@ -47,7 +47,7 @@ export function Layout() {
           Real founders are never emailed from this tool. Test sends go only to your own address.
         </p>
       </aside>
-      <main id="main" className="min-w-0 flex-1 overflow-y-auto">
+      <main id="main" className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
         <Outlet />
       </main>
     </div>

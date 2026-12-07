@@ -38,6 +38,8 @@ class EducationFact(BaseModel):
 class CompanyFact(BaseModel):
     name: str
     role: str | None = None
+    # What the user did there: each entry is an exact CV bullet (or typed text), kept as provenance.
+    details: list[str] = Field(default_factory=list)
     source_snippet: str | None = None
     source: FactSource = "cv"
 
@@ -66,6 +68,8 @@ class ActivityFact(BaseModel):
 class ProjectFact(BaseModel):
     name: str
     tech: list[str] = Field(default_factory=list)
+    # What the project does / what the user did: exact CV lines (or typed text).
+    details: list[str] = Field(default_factory=list)
     source_snippet: str | None = None
     source: FactSource = "cv"
 
@@ -186,9 +190,18 @@ class ClaimOut(BaseModel):
     source_url: str | None = None
 
 
+class FactUsedOut(BaseModel):
+    """A "Facts used" chip: claims de-duplicated, plain names dropped, labelled by type."""
+
+    label: str  # "Your skill", "Your project", "Founder role", "Startup sector", ...
+    value: str
+    source: str
+    source_url: str | None = None
+
+
 class UnsupportedOut(BaseModel):
     text: str
-    kind: Literal["number", "skill", "city", "name", "url", "cgpa", "phone", "product_claim", "cliche"]
+    kind: Literal["number", "skill", "city", "name", "url", "cgpa", "phone", "product_claim", "cliche", "time"]
     sentence: str
 
 
@@ -199,6 +212,7 @@ class EmailDraftOut(BaseModel):
     email_body: str
     word_count: int
     claims: list[ClaimOut]
+    facts_used: list[FactUsedOut]
     faithful: bool
     unsupported: list[UnsupportedOut]
     to_email: str | None  # the founder address on record; never used by test-send
@@ -228,6 +242,7 @@ class FollowupOut(BaseModel):
     followup_subject: str
     followup_body: str
     claims: list[ClaimOut]
+    facts_used: list[FactUsedOut]
     faithful: bool
     unsupported: list[UnsupportedOut]
     follow_up_due: UtcDatetime | None

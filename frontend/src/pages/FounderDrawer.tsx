@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import type { FounderDetail, Match } from "@/lib/api";
-import { percent } from "@/lib/format";
+import { EMAIL_STATUS_HELP, percent } from "@/lib/format";
 import { useFounder, useGenerateEmails } from "@/lib/queries";
 
 export function FounderDrawer({ founderId, match, onClose }: { founderId: number; match?: Match; onClose: () => void }) {
@@ -160,7 +160,7 @@ function FounderBody({ f, match }: { f: FounderDetail; match?: Match }) {
         {unverified && (
           <Alert variant="warning">
             <AlertTriangle />
-            Unverified guess. Confirm before sending.
+            {EMAIL_STATUS_HELP[f.email_status]}
           </Alert>
         )}
         {f.email_method && <p className="text-xs text-muted-foreground">Method: {f.email_method}</p>}

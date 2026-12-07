@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, FileUp, Loader2, Trash2, Upload } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileUp, Loader2, MapPin, Trash2, Upload } from "lucide-react";
 
 import { ChipInput } from "@/components/ChipInput";
 import { FactsPanel } from "@/components/FactsPanel";
@@ -280,9 +280,9 @@ const MANUAL_FIELDS: { key: keyof ManualProfileForm; label: string; hint?: strin
   { key: "name", label: "Full name" },
   { key: "email", label: "Email" },
   { key: "education", label: "Education", hint: "One per line: Institution | Degree | Field | Years", multiline: true },
-  { key: "companies", label: "Experience", hint: "One per line: Company | Role", multiline: true },
+  { key: "companies", label: "Experience", hint: "One per line: Company | Role | what you did (separate several with ;)", multiline: true },
   { key: "skills", label: "Skills", hint: "Comma-separated" },
-  { key: "projects", label: "Projects", hint: "One per line: Name | tech1, tech2", multiline: true },
+  { key: "projects", label: "Projects", hint: "One per line: Name | tech1, tech2 | what you did (separate several with ;)", multiline: true },
   { key: "github_url", label: "GitHub URL" },
   { key: "linkedin_url", label: "LinkedIn URL" },
   { key: "portfolio_url", label: "Website" },
@@ -383,10 +383,22 @@ function MoreStep({ facts, onBack }: { facts: ProfileFacts; onBack: () => void }
           These help find real connections: founders in your city or hometown, and startups in the areas you care about.
         </p>
       </div>
+      {!city.trim() && (
+        <p id="city-hint" className="flex items-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm text-muted-foreground">
+          <MapPin className="size-4 shrink-0 text-primary" aria-hidden />
+          Add your city to unlock same-city matches
+        </p>
+      )}
       <div className="grid grid-cols-2 gap-5">
         <div className="space-y-1.5">
           <Label htmlFor="city">City you live in</Label>
-          <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} placeholder="e.g. Pune" />
+          <Input
+            id="city"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            placeholder="e.g. Pune"
+            aria-describedby={city.trim() ? undefined : "city-hint"}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="hometown">Hometown</Label>

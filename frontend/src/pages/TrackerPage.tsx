@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Clock, Columns3, Loader2, MailPlus, PenLine } from "lucide-react";
+import { ArrowRight, Clock, Columns3, Loader2, MailPlus, PenLine } from "lucide-react";
 
 import { PageHeader } from "@/components/Layout";
 import { EmptyState, ErrorState, SkeletonRows } from "@/components/States";
@@ -17,6 +17,24 @@ import { keys, useOutreach, usePatchOutreach } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
 const SENT: OutreachStatus[] = ["contacted", "replied", "meeting", "no_reply"];
+// Six 150px columns plus gaps fit beside the sidebar at a 1280px window; narrower windows scroll the board.
+const COLUMN_MIN = 150;
+
+/** True while the element's content is wider than the element (so it scrolls sideways). */
+function useOverflowsX<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setOverflows(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  });
+  return [ref, overflows] as const;
+}
 
 export function TrackerPage() {
   const outreach = useOutreach();
@@ -28,6 +46,7 @@ export function TrackerPage() {
     () => [...new Map(rows.map((o) => [o.startup_id, o.startup_name])).entries()].sort((a, b) => a[1].localeCompare(b[1])),
     [rows],
   );
+  const [boardRef, boardOverflows] = useOverflowsX<HTMLDivElement>();
   const filtered = rows.filter((o) => (!startup || String(o.startup_id) === startup) && (!status || o.status === status));
   const columns = status ? [status] : OUTREACH_STATUSES;
 
@@ -48,7 +67,7 @@ export function TrackerPage() {
     return (
       <>
         {header}
-        <div className="px-10 py-6">
+        <div className="px-6 py-6 2xl:px-10">
           <SkeletonRows rows={4} className="h-24" />
         </div>
       </>
@@ -73,17 +92,17 @@ export function TrackerPage() {
   return (
     <>
       {header}
-      <div className="space-y-6 px-10 py-6">
-        <dl className="grid grid-cols-6 divide-x rounded-lg border bg-card">
+      <div className="space-y-6 px-6 py-6 2xl:px-10">
+        <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border bg-border xl:grid-cols-6">
           {stats.map((s) => (
-            <div key={s.label} className="px-5 py-4">
+            <div key={s.label} className="bg-card px-4 py-4">
               <dt className="text-xs uppercase tracking-wider text-muted-foreground">{s.label}</dt>
               <dd className="mt-1 font-serif text-2xl tabular-nums">{s.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Select aria-label="Filter by startup" value={startup} onChange={(e) => setStartup(e.target.value)} className="w-56">
             <option value="">All startups</option>
             {startups.map(([id, name]) => (
@@ -100,9 +119,20 @@ export function TrackerPage() {
               </option>
             ))}
           </Select>
+          {boardOverflows && (
+            <p className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground" role="note">
+              Scroll sideways to see every column <ArrowRight className="size-3.5" aria-hidden />
+            </p>
+          )}
         </div>
 
-        <div className="grid gap-4 overflow-x-auto pb-4" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(240px, 1fr))` }}>
+        <div
+          ref={boardRef}
+          tabIndex={boardOverflows ? 0 : undefined}
+          aria-label={boardOverflows ? "Tracker board, scrolls sideways" : undefined}
+          className="grid gap-3 overflow-x-auto pb-4"
+          style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(${COLUMN_MIN}px, 1fr))` }}
+        >
           {columns.map((col) => {
             const cards = filtered.filter((o) => o.status === col);
             return (
@@ -152,7 +182,7 @@ function TrackerCard({ o }: { o: Outreach }) {
   }
 
   return (
-    <article className="space-y-3 rounded-md border bg-card p-3 text-sm">
+    <article className="min-w-0 space-y-3 rounded-md border bg-card p-2.5 text-sm break-words">
       <div>
         <Link to={`/people/${o.founder_id}`} className="font-medium hover:underline">
           {o.founder_name}
@@ -160,7 +190,7 @@ function TrackerCard({ o }: { o: Outreach }) {
         <p className="text-xs text-muted-foreground">{o.startup_name}</p>
       </div>
       {due && (
-        <Badge variant={due.overdue ? "destructive" : "warning"}>
+        <Badge variant={due.overdue ? "destructive" : "warning"} className="max-w-full whitespace-normal">
           <Clock /> {due.text}
         </Badge>
       )}
@@ -190,13 +220,17 @@ function TrackerCard({ o }: { o: Outreach }) {
           id={`notes-${o.id}`}
           rows={2}
           value={notes}
-          placeholder="Saved when you leave the box"
+          placeholder="Add a note"
+          aria-describedby={`notes-help-${o.id}`}
           className="min-h-14 text-xs"
           onChange={(e) => setNotes(e.target.value)}
           onBlur={() => notes !== o.notes && patch.mutate({ id: o.id, notes })}
         />
+        <p id={`notes-help-${o.id}`} className="text-[11px] text-muted-foreground">
+          Saved when you click away
+        </p>
       </div>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5 [&_a]:h-auto [&_a]:min-h-8 [&_a]:whitespace-normal [&_button]:h-auto [&_button]:min-h-8 [&_button]:whitespace-normal [&_button]:text-left">
         <Button asChild size="sm" variant="ghost">
           <Link to={`/emails?ids=${o.id}`}>
             <PenLine /> Open draft

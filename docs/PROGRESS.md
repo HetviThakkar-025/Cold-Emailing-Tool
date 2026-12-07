@@ -66,3 +66,33 @@
 - Verified: 264 backend tests pass. The eval is unchanged (9/10 ranking, 100/100 emails). Frontend tsc and build pass.
 - Failed and fixed: bootstrap rollback could not undo the CSV load (`load_all` commits), so a bad results file now degrades to CSV-only instead.
 - Blocked: Docker is not available in WSL (see `docs/BLOCKERS.md`).
+
+## Email and UI fixes (done)
+- Proof sentence:
+  - Projects and jobs now keep `details` (their CV bullets, or the third "what you did" column of the manual form).
+  - `pick_proof` weighs specific terms (NLP, RAG, FastAPI) 3 and generic ones (Python, Machine Learning) 1, and also counts skill-area words in the description.
+  - The sentence is written from the chosen fact's own line, with its leading verb in the past tense ("I built Fix My City, where I trained NLP models to summarise citizen reports and detect spam."). The old tech-list sentence remains the fallback.
+- Wording:
+  - Removed every time word ("currently", "a few days ago", "now") and every motivation claim from the templates.
+  - The domain-fit hook no longer says "I've worked on X" (those terms can come from interests); it now says "My CV and X's work overlap on ...".
+  - The verifier has a new `time` kind. It always flags "recently", "last month", "ago" and the like; it flags "currently" and "right now" unless the profile has a dated, ongoing education entry.
+- Description: no longer pasted. One noun phrase of at most 12 words goes in one short sentence.
+- Length: drafts stay 90–130 words. A one-skill line and a fact-free "happy to share my CV" offer keep sparse profiles above 90. Every slot still has three phrasings.
+- Facts used:
+  - The API returns `facts_used` on drafts and follow-ups: de-duplicated, with no plain name chips, and labelled ("Your skill", "Your project", "Founder role", "Startup sector", "Shared focus", ...).
+  - Shared terms are display-cased (APIs, CI/CD, LLMs, NLP).
+- Frontend:
+  - Emails no longer scrolls horizontally. The layout's 1024px minimum width was removed; the draft and recipient panes stack below 1280px and sit side by side above it, with `min-w-0` on the grid children and break-all on long addresses; closed tooltips use `display: none` so they no longer widen the page.
+  - Status copy is now: likely = "Pattern-based, not verified. Confirm before sending."; unknown = "Guess with no evidence. Confirm before sending."
+  - People: the Role column is nowrap with a 13rem minimum. The Connection chip shows "Shares: NLP, LLMs" for domain fit and "Same city: Ahmedabad" etc. otherwise, and a smaller outlined chip for a second reason.
+  - Profile: the "Add your city to unlock same-city matches" hint appears above the city field while it is empty. Facts panel and manual form accept "what you did" lines.
+  - Tracker: the notes placeholder is "Add a note", with the helper text "Saved when you click away". Six 150px columns fit at 1280px; narrower windows show a "Scroll sideways to see every column" hint and the board scrolls on its own.
+- Tests:
+  - New `tests/test_email_proof.py` (36 tests): NLP is picked for a conversation-intelligence startup; paraphrase; specific over generic; time-word and motivation checks across templates and generated variants; verifier `time` flags; description phrase ≤12 words from the source for every seed startup; 90–130 words; three phrasings; chips.
+  - Also two CV details tests and API assertions for `facts_used` and `time`. Two old tests were updated for the phrase-only description.
+- Verified:
+  - 302 backend tests pass.
+  - Eval (eval profiles now have details): 9/10 ranking (p05 unchanged), and all 100 emails are faithful, within 90–108 words and distinct.
+  - Frontend `tsc` and `npm run build` pass in `~/proofr-fe-check`.
+- Failed: nothing outstanding. The new layouts have not been checked in a real browser at 1024 or 1280px; widths were reasoned from the CSS only.
+

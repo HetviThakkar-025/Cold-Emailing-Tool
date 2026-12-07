@@ -18,16 +18,16 @@ Profiles passing every check: 9 of 10.
 
 | profile | top-5 sector/city | strongest connection | emails | unfaithful | CGPA/phone | duplicates | words (min-max) | out of range | result |
 |---|---|---|---|---|---|---|---|---|---|
-| p01-ml-bengaluru | pass: sector AI/ML (Bolna) | Same city: Bengaluru | 10 | 0 | 0 | 0 | 97-106 | 0 | PASS |
-| p02-fintech-gurugram | pass: sector Fintech (Hyperface) | Interested in Fintech | 10 | 0 | 0 | 0 | 91-104 | 0 | PASS |
-| p03-climate-ahmedabad | pass: sector Climate Tech (SatLeo Labs) | Same city: Ahmedabad | 10 | 0 | 0 | 0 | 97-112 | 0 | PASS |
-| p04-devtools-pune | pass: sector Developer Tools (ToolJet) | Domain fit: open source, developer tools | 10 | 0 | 0 | 0 | 92-107 | 0 | PASS |
-| p05-saas-delhi | FAIL: none in top 5 | Same college: IIT Delhi | 10 | 0 | 0 | 0 | 99-109 | 0 | FAIL |
-| p06-ai-surat | pass: sector AI/ML (Bolna) | Interested in AI/ML | 10 | 0 | 0 | 0 | 94-109 | 0 | PASS |
-| p07-fintech-bengaluru-backend | pass: sector Fintech (Decentro) | Same city: Bengaluru | 10 | 0 | 0 | 0 | 96-109 | 0 | PASS |
-| p08-voice-delhi-ncr | pass: sector AI/ML (Dubverse) | Domain fit: dubbing, languages, ai | 10 | 0 | 0 | 0 | 96-110 | 0 | PASS |
-| p09-frontend-ahmedabad | pass: sector AI/ML (Kroop AI) | Same city: Ahmedabad | 10 | 0 | 0 | 0 | 96-108 | 0 | PASS |
-| p10-data-gurugram-climate | pass: sector Climate Tech (Blue Sky Analytics) | Domain fit: data, satellite, climate tech | 10 | 0 | 0 | 0 | 91-112 | 0 | PASS |
+| p01-ml-bengaluru | pass: sector AI/ML (Bolna) | Same city: Bengaluru | 10 | 0 | 0 | 0 | 91-108 | 0 | PASS |
+| p02-fintech-gurugram | pass: sector Fintech (Hyperface) | Interested in Fintech | 10 | 0 | 0 | 0 | 91-106 | 0 | PASS |
+| p03-climate-ahmedabad | pass: sector Climate Tech (SatLeo Labs) | Same city: Ahmedabad | 10 | 0 | 0 | 0 | 92-107 | 0 | PASS |
+| p04-devtools-pune | pass: sector Developer Tools (ToolJet) | Domain fit: open source, developer tools | 10 | 0 | 0 | 0 | 91-108 | 0 | PASS |
+| p05-saas-delhi | FAIL: none in top 5 | Same college: IIT Delhi | 10 | 0 | 0 | 0 | 90-103 | 0 | FAIL |
+| p06-ai-surat | pass: sector AI/ML (Bolna) | Interested in AI/ML | 10 | 0 | 0 | 0 | 92-107 | 0 | PASS |
+| p07-fintech-bengaluru-backend | pass: sector Fintech (Decentro) | Same city: Bengaluru | 10 | 0 | 0 | 0 | 91-105 | 0 | PASS |
+| p08-voice-delhi-ncr | pass: sector AI/ML (Dubverse) | Domain fit: dubbing, languages, AI | 10 | 0 | 0 | 0 | 91-106 | 0 | PASS |
+| p09-frontend-ahmedabad | pass: sector AI/ML (Kroop AI) | Same city: Ahmedabad | 10 | 0 | 0 | 0 | 93-106 | 0 | PASS |
+| p10-data-gurugram-climate | pass: sector Climate Tech (Blue Sky Analytics) | Domain fit: data, satellite, climate tech | 10 | 0 | 0 | 0 | 90-106 | 0 | PASS |
 
 ## Unsupported claims found
 

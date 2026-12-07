@@ -21,8 +21,8 @@ export function EmailStatusLegend() {
     <dl className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
       {(Object.keys(EMAIL_STATUS_HELP) as EmailStatus[]).map((s) => (
         <div key={s} className="flex items-center gap-1.5">
-          <dt className="font-medium text-foreground">{EMAIL_STATUS_LABEL[s]}</dt>
-          <dd>= {EMAIL_STATUS_HELP[s].toLowerCase()}</dd>
+          <dt className="font-medium text-foreground">{EMAIL_STATUS_LABEL[s]}:</dt>
+          <dd>{EMAIL_STATUS_HELP[s]}</dd>
         </div>
       ))}
     </dl>

@@ -17,6 +17,7 @@ from ..schemas import (
     EmailTestSendIn,
     EmailTestSendOut,
     FollowupIn,
+    FactUsedOut,
     FollowupOut,
     ProfileFacts,
     UnsupportedOut,
@@ -37,6 +38,7 @@ _KIND_TEXT = {
     "phone": "phone numbers are never included",
     "product_claim": "claims to have used their product",
     "cliche": "flattery cliché",
+    "time": "time word with no dated fact behind it",
 }
 
 
@@ -47,6 +49,10 @@ def _reasons(facts: ProfileFacts, db: Session) -> dict[int, list[matching.Reason
 
 def _claims(draft: email_gen.Draft) -> list[ClaimOut]:
     return [ClaimOut(**vars(c)) for c in draft.claims]
+
+
+def _facts_used(draft: email_gen.Draft) -> list[FactUsedOut]:
+    return [FactUsedOut(**vars(f)) for f in draft.facts_used]
 
 
 def _unsupported(v: email_gen.Verification) -> list[UnsupportedOut]:
@@ -104,6 +110,7 @@ def generate_emails(
             email_body=draft.body,
             word_count=draft.word_count,
             claims=_claims(draft),
+            facts_used=_facts_used(draft),
             faithful=draft.verification.faithful,
             unsupported=_unsupported(draft.verification),
             to_email=founder.email,
@@ -149,6 +156,7 @@ def draft_followup(body: FollowupIn, db: Session = Depends(get_db), sid: str = D
         followup_subject=draft.subject,
         followup_body=draft.body,
         claims=_claims(draft),
+        facts_used=_facts_used(draft),
         faithful=draft.verification.faithful,
         unsupported=_unsupported(draft.verification),
         follow_up_due=outreach.follow_up_due,

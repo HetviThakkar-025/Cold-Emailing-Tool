@@ -27,8 +27,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip } from "@/components/ui/tooltip";
-import { api, isApiError, type Claim, type EmailCheck, type Outreach, type TestSendResult } from "@/lib/api";
-import { OUTREACH_LABEL, WORD_MAX, WORD_MIN, wordCount } from "@/lib/format";
+import { api, isApiError, type EmailCheck, type FactUsed, type Outreach, type TestSendResult } from "@/lib/api";
+import { EMAIL_STATUS_HELP, OUTREACH_LABEL, WORD_MAX, WORD_MIN, wordCount } from "@/lib/format";
 import { useDrafts, useFounder, useGenerateEmails, useOutreach, usePatchOutreach } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -75,7 +75,7 @@ export function EmailsPage() {
   return (
     <>
       {header}
-      <div className="px-10 pt-5">
+      <div className="px-6 pt-5 xl:px-10">
         <Alert variant="info">
           <Info />
           Real founders are never emailed from this tool. "Send test to myself" delivers only to the address configured on the server.
@@ -159,7 +159,7 @@ function DraftEditor({ outreach }: { outreach: Outreach }) {
   }
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-8 px-10 py-6">
+    <div className="grid grid-cols-1 gap-8 px-6 py-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] xl:px-10">
       <section aria-label="Draft" className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">{OUTREACH_LABEL[outreach.status]}</Badge>
@@ -175,7 +175,7 @@ function DraftEditor({ outreach }: { outreach: Outreach }) {
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="body">Body</Label>
-          <Textarea id="body" rows={16} value={body} onChange={(e) => setBody(e.target.value)} className="font-[inherit] text-[15px] leading-7" />
+          <Textarea id="body" rows={16} value={body} onChange={(e) => setBody(e.target.value)} className="min-w-0 font-[inherit] text-[15px] leading-7" />
         </div>
 
         {check && checkedText === fullText && check.warnings.length > 0 && (
@@ -185,7 +185,7 @@ function DraftEditor({ outreach }: { outreach: Outreach }) {
               <p className="font-medium">Check these before sending (you can still save and send):</p>
               <ul className="list-disc space-y-1 pl-4">
                 {check.unsupported.map((u) => (
-                  <li key={`${u.kind}-${u.text}`}>
+                  <li key={`${u.kind}-${u.text}`} className="break-words">
                     <span className="font-medium">{u.text}</span>: {check.warnings.find((w) => w.startsWith(`"${u.text}"`))?.split(": ").slice(1).join(": ") ?? u.kind}
                     {u.sentence && <span className="block text-xs text-muted-foreground">in “{u.sentence}”</span>}
                   </li>
@@ -242,7 +242,7 @@ function DraftEditor({ outreach }: { outreach: Outreach }) {
             <Alert variant="destructive">{sendResult.message}</Alert>
           ))}
 
-        <FactsUsed claims={generated?.claims} onRegenerate={() => regenerate.mutate([outreach.founder_id])} regenerating={regenerate.isPending} />
+        <FactsUsed facts={generated?.facts_used} onRegenerate={() => regenerate.mutate([outreach.founder_id])} regenerating={regenerate.isPending} />
       </section>
 
       <FounderSummary founderId={outreach.founder_id} />
@@ -270,8 +270,10 @@ function FaithfulBadge({ faithful }: { faithful: boolean | null }) {
   );
 }
 
-function FactsUsed({ claims, onRegenerate, regenerating }: { claims?: Claim[]; onRegenerate: () => void; regenerating: boolean }) {
-  if (!claims) {
+const PROFILE_LABEL = /^Your /;
+
+function FactsUsed({ facts, onRegenerate, regenerating }: { facts?: FactUsed[]; onRegenerate: () => void; regenerating: boolean }) {
+  if (!facts) {
     return (
       <div className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
         The list of facts used is kept from when a draft is generated in this browser.{" "}
@@ -282,25 +284,31 @@ function FactsUsed({ claims, onRegenerate, regenerating }: { claims?: Claim[]; o
       </div>
     );
   }
-  const unique = new Map<string, Claim>();
-  for (const c of claims) unique.set(`${c.fact_type}|${c.fact_ref}|${c.source}`, c);
+  // The server already de-duplicates, drops plain name chips and labels each chip by type.
   return (
-    <section aria-label="Facts used" className="space-y-2">
+    <section aria-label="Facts used" className="min-w-0 space-y-2">
       <h2 className="text-lg">Facts used</h2>
-      <ul className="flex flex-wrap gap-1.5">
-        {[...unique.values()].map((c) => (
-          <li key={`${c.fact_type}|${c.fact_ref}|${c.source}`}>
+      <ul className="flex min-w-0 flex-wrap gap-1.5">
+        {facts.map((f) => (
+          <li key={`${f.label}|${f.value}`} className="min-w-0 max-w-full">
             <Tooltip
+              className="max-w-full"
               content={
                 <span>
-                  <span className="block opacity-70">{c.fact_type}</span>
-                  {c.source}
-                  {c.source_url && <span className="block opacity-70">{c.source_url}</span>}
+                  <span className="block opacity-70">Source</span>
+                  {f.source}
+                  {f.source_url && <span className="block opacity-70">{f.source_url}</span>}
                 </span>
               }
             >
-              <Badge variant={c.fact_type.startsWith("profile.") ? "accent" : "outline"} tabIndex={0} className="max-w-72 truncate">
-                {c.fact_ref.length > 48 ? `${c.fact_ref.slice(0, 45)}…` : c.fact_ref}
+              <Badge
+                variant={PROFILE_LABEL.test(f.label) ? "accent" : "outline"}
+                tabIndex={0}
+                className="max-w-full min-w-0"
+                aria-label={`${f.label}: ${f.value}`}
+              >
+                <span className="shrink-0 font-normal opacity-75">{f.label}</span>
+                <span className="truncate">{f.value.length > 60 ? `${f.value.slice(0, 57)}…` : f.value}</span>
               </Badge>
             </Tooltip>
           </li>
@@ -317,7 +325,7 @@ function FounderSummary({ founderId }: { founderId: number }) {
   if (founder.isError) return <ErrorState error={founder.error} onRetry={() => founder.refetch()} />;
   const f = founder.data;
   return (
-    <aside aria-label="Recipient" className="space-y-4 self-start rounded-lg border bg-card p-5 text-sm">
+    <aside aria-label="Recipient" className="min-w-0 space-y-4 self-start rounded-lg border bg-card p-5 text-sm break-words">
       <div className="flex items-center gap-3">
         <Avatar name={f.name} className="size-10" />
         <div className="min-w-0">
@@ -331,12 +339,12 @@ function FounderSummary({ founderId }: { founderId: number }) {
       <div className="space-y-2 border-t pt-4">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">Email on record</p>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs">{f.email ?? "none found"}</span>
+          <span className="min-w-0 font-mono text-xs break-all">{f.email ?? "none found"}</span>
           <EmailStatusBadge status={f.email_status} confidence={f.email_confidence} />
         </div>
         {f.email_status !== "verified" && (
           <p className="flex gap-1.5 text-xs text-warning">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden /> Unverified guess. Confirm before sending.
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden /> {EMAIL_STATUS_HELP[f.email_status]}
           </p>
         )}
         {f.email_evidence_url && (

@@ -12,7 +12,7 @@
         "companies": "Northwind Analytics | ML Intern",
         "skills": "Python, PyTorch, NLP, FastAPI, Docker",
         "interests": "AI, speech",
-        "projects": "Voice Notes Summariser | Python, speech recognition, LLMs\nNews Classifier | scikit-learn, NLP",
+        "projects": "Voice Notes Summariser | Python, speech recognition, LLMs | Transcribed voice notes with Whisper and summarised them with an LLM\nNews Classifier | scikit-learn, NLP | Trained an NLP classifier to tag news articles by topic",
         "activities": "Robotics club",
         "github_url": "https://github.com/aarav-example",
         "linkedin_url": "https://www.linkedin.com/in/aarav-example"
@@ -29,7 +29,7 @@
         "companies": "Ledger Labs Example | Backend Intern",
         "skills": "Java, Spring Boot, PostgreSQL, REST APIs",
         "interests": "fintech, payments",
-        "projects": "UPI Expense Splitter | Java, Spring Boot, PostgreSQL",
+        "projects": "UPI Expense Splitter | Java, Spring Boot, PostgreSQL | Built a REST API that splits shared expenses and settles balances",
         "github_url": "https://github.com/ishita-example"
       },
       "expect": {"sectors": ["Fintech"], "cities": ["Gurugram"]}
@@ -44,7 +44,7 @@
         "education": "Example Engineering College | B.Tech | Environmental Engineering | 2021 - 2025",
         "skills": "Python, Pandas, Data Visualization, SQL",
         "interests": "climate, sustainability",
-        "projects": "Air Quality Dashboard | Python, Pandas, satellite data",
+        "projects": "Air Quality Dashboard | Python, Pandas, satellite data | Mapped city air quality from satellite data and sensor readings",
         "activities": "Tree plantation drives",
         "linkedin_url": "https://www.linkedin.com/in/rohan-example"
       },
@@ -60,7 +60,7 @@
         "companies": "Acme Cloud Example | DevOps Intern",
         "skills": "Go, Kubernetes, Docker, Terraform, CI/CD",
         "interests": "developer tools, open source",
-        "projects": "Deploy Preview Bot | Go, Kubernetes, GitHub Actions",
+        "projects": "Deploy Preview Bot | Go, Kubernetes, GitHub Actions | Deployed a preview environment on Kubernetes for every pull request",
         "github_url": "https://github.com/sneha-example"
       },
       "expect": {"sectors": ["Developer Tools", "B2B SaaS"], "cities": ["Pune"]}
@@ -74,7 +74,7 @@
         "education": "Indian Institute of Technology Delhi | B.Tech | Mathematics and Computing | 2022 - Present",
         "skills": "TypeScript, React, Node.js, PostgreSQL",
         "interests": "SaaS, enterprise software",
-        "projects": "Team Standup Tracker | React, Node.js, PostgreSQL",
+        "projects": "Team Standup Tracker | React, Node.js, PostgreSQL | Built a web app where teams post daily standups and track blockers",
         "github_url": "https://github.com/kabir-example",
         "linkedin_url": "https://www.linkedin.com/in/kabir-example"
       },
@@ -89,7 +89,7 @@
         "education": "Example Technological University | B.Tech | Artificial Intelligence | 2023 - Present",
         "skills": "Python, Computer Vision, OpenCV, TensorFlow",
         "interests": "machine learning, robotics",
-        "projects": "Waste Sorting Camera | Python, OpenCV, Computer Vision",
+        "projects": "Waste Sorting Camera | Python, OpenCV, Computer Vision | Trained a vision model to sort plastic, paper and metal from a camera feed",
         "activities": "Hackathons"
       },
       "expect": {"sectors": ["AI/ML", "Climate Tech"], "cities": ["Surat"]}
@@ -104,7 +104,7 @@
         "companies": "Example Payments Co | Software Engineering Intern",
         "skills": "Python, Django, Redis, PostgreSQL, AWS",
         "interests": "banking, lending",
-        "projects": "Loan Eligibility API | Python, Django, PostgreSQL",
+        "projects": "Loan Eligibility API | Python, Django, PostgreSQL | Built an API that scores loan eligibility from income and repayment history",
         "github_url": "https://github.com/vikram-example"
       },
       "expect": {"sectors": ["Fintech"], "cities": ["Bengaluru"]}
@@ -119,7 +119,7 @@
         "education": "Demo University | B.Tech | Electronics and Communication | 2022 - Present",
         "skills": "Python, PyTorch, Speech Processing",
         "interests": "AI, languages, dubbing",
-        "projects": "Hindi Subtitle Generator | Python, Whisper, PyTorch",
+        "projects": "Hindi Subtitle Generator | Python, Whisper, PyTorch | Generated Hindi subtitles for videos using Whisper speech recognition",
         "linkedin_url": "https://www.linkedin.com/in/meher-example"
       },
       "expect": {"sectors": ["AI/ML"], "cities": ["Delhi"]}
@@ -134,7 +134,7 @@
         "companies": "Pixel Example Studio | Frontend Intern",
         "skills": "JavaScript, React, Figma, Tailwind CSS",
         "interests": "design systems, AI",
-        "projects": "Portfolio Builder | React, Tailwind CSS",
+        "projects": "Portfolio Builder | React, Tailwind CSS | Designed a drag-and-drop editor for student portfolio sites",
         "github_url": "https://github.com/tanvi-example"
       },
       "expect": {"sectors": ["AI/ML", "B2B SaaS"], "cities": ["Ahmedabad"]}
@@ -149,7 +149,7 @@
         "education": "Sample School of Engineering, Example University | B.Tech | Civil Engineering | 2022 - Present",
         "skills": "Python, SQL, GIS, Data Analysis",
         "interests": "climate tech, renewable energy",
-        "projects": "Solar Potential Mapper | Python, GIS, satellite imagery",
+        "projects": "Solar Potential Mapper | Python, GIS, satellite imagery | Estimated rooftop solar potential from satellite imagery",
         "activities": "Cycling club",
         "linkedin_url": "https://www.linkedin.com/in/arjun-example"
       },

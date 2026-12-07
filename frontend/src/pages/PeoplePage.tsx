@@ -12,8 +12,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Tooltip } from "@/components/ui/tooltip";
-import { isApiError, type EmailStatus, type Match, type MatchFilters } from "@/lib/api";
-import { EMAIL_STATUS_LABEL } from "@/lib/format";
+import { isApiError, type EmailStatus, type Match, type MatchFilters, type Reason } from "@/lib/api";
+import { EMAIL_STATUS_LABEL, reasonChip } from "@/lib/format";
 import { useGenerateEmails, useMatches } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import { FounderDrawer } from "@/pages/FounderDrawer";
@@ -109,7 +109,7 @@ export function PeoplePage() {
   return (
     <>
       {header}
-      <div className="space-y-4 px-10 py-6 pb-28">
+      <div className="space-y-4 px-6 py-6 pb-28 2xl:px-10">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -169,11 +169,11 @@ export function PeoplePage() {
             Try a different sector or city, or clear the search.
           </EmptyState>
         ) : (
-          <div className={cn("overflow-hidden rounded-lg border bg-card", shown.isFetching && "opacity-70")}>
+          <div className={cn("overflow-x-auto rounded-lg border bg-card", shown.isFetching && "opacity-70")}>
             <table className="w-full text-sm">
               <thead className="border-b bg-secondary/60 text-left text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
-                  <th className="w-10 px-4 py-3">
+                  <th className="w-10 px-3 py-3">
                     <Checkbox
                       aria-label="Select all shown"
                       checked={allVisibleSelected}
@@ -191,9 +191,9 @@ export function PeoplePage() {
                   </th>
                   {(
                     [
-                      ["rank", "Rank", "w-16"],
+                      ["rank", "Rank", "w-12"],
                       ["person", "Person", ""],
-                      ["role", "Role", ""],
+                      ["role", "Role", "min-w-52"],
                       ["startup", "Startup", ""],
                       ["city", "City", ""],
                       ["sector", "Sector", ""],
@@ -201,7 +201,7 @@ export function PeoplePage() {
                   ).map(([key, label, w]) => (
                     <SortHeader key={key} label={label} k={key} sort={sort} onSort={setSort} className={w} />
                   ))}
-                  <th className="px-3 py-3 font-medium">Connection</th>
+                  <th className="px-2 py-3 font-medium">Connection</th>
                   <SortHeader label="Email" k="email" sort={sort} onSort={setSort} />
                 </tr>
               </thead>
@@ -220,36 +220,35 @@ export function PeoplePage() {
                       selected.has(m.founder.id) && "bg-accent/50",
                     )}
                   >
-                    <td className="px-4 py-4" onClick={(e) => e.stopPropagation()}>
+                    <td className="px-3 py-4" onClick={(e) => e.stopPropagation()}>
                       <Checkbox aria-label={`Select ${m.founder.name}`} checked={selected.has(m.founder.id)} onChange={() => toggle(m.founder.id)} />
                     </td>
-                    <td className="px-3 py-4 tabular-nums text-muted-foreground">
+                    <td className="px-2 py-4 tabular-nums text-muted-foreground">
                       <Tooltip content={`Score ${m.score} of 100`}>
                         <span>{m.rank}</span>
                       </Tooltip>
                     </td>
-                    <td className="px-3 py-4">
-                      <span className="flex items-center gap-3">
-                        <Avatar name={m.founder.name} />
+                    <td className="px-2 py-4">
+                      <span className="flex items-center gap-2.5">
+                        <Avatar name={m.founder.name} className="shrink-0" />
                         <span className="font-medium">{m.founder.name}</span>
                       </span>
                     </td>
-                    <td className="px-3 py-4 text-muted-foreground">{m.founder.role ?? "—"}</td>
-                    <td className="px-3 py-4">{m.startup.name}</td>
-                    <td className="px-3 py-4 text-muted-foreground">{m.founder.city ?? m.startup.city ?? "—"}</td>
-                    <td className="px-3 py-4 text-muted-foreground">{m.startup.sector ?? "—"}</td>
-                    <td className="max-w-56 px-3 py-4">
-                      {m.connection ? (
-                        <Tooltip content={m.reasons[0]?.profile_snippet ? `You: “${m.reasons[0].profile_snippet}”` : undefined}>
-                          <Badge variant="accent" className="max-w-56 truncate">
-                            {m.connection}
-                          </Badge>
-                        </Tooltip>
+                    <td className="px-2 py-4 whitespace-nowrap text-muted-foreground">{m.founder.role ?? "—"}</td>
+                    <td className="px-2 py-4">{m.startup.name}</td>
+                    <td className="px-2 py-4 text-muted-foreground">{m.founder.city ?? m.startup.city ?? "—"}</td>
+                    <td className="px-2 py-4 text-muted-foreground">{m.startup.sector ?? "—"}</td>
+                    <td className="max-w-48 px-2 py-4">
+                      {m.reasons.length > 0 ? (
+                        <span className="flex min-w-0 flex-col items-start gap-1">
+                          <ReasonChip reason={m.reasons[0]} />
+                          {m.reasons[1] && <ReasonChip reason={m.reasons[1]} secondary />}
+                        </span>
                       ) : (
                         <span className="text-xs text-muted-foreground">No direct link</span>
                       )}
                     </td>
-                    <td className="px-3 py-4">
+                    <td className="px-2 py-4">
                       <EmailStatusBadge status={m.founder.email_status} confidence={m.founder.email_confidence} />
                     </td>
                   </tr>
@@ -292,6 +291,21 @@ export function PeoplePage() {
   );
 }
 
+function ReasonChip({ reason, secondary = false }: { reason: Reason; secondary?: boolean }) {
+  const text = reasonChip(reason);
+  return (
+    <Tooltip className="max-w-full" content={reason.profile_snippet ? `You: “${reason.profile_snippet}”` : undefined}>
+      <Badge
+        variant={secondary ? "outline" : "accent"}
+        className={cn("block max-w-full truncate", secondary && "px-1.5 py-0 text-[11px] font-normal text-muted-foreground")}
+        aria-label={secondary ? `Also: ${text}` : text}
+      >
+        {text}
+      </Badge>
+    </Tooltip>
+  );
+}
+
 function SortHeader({
   label,
   k,
@@ -308,7 +322,7 @@ function SortHeader({
   const active = sort.key === k;
   const Icon = !active ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
   return (
-    <th className={cn("px-3 py-3 font-medium", className)} aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+    <th className={cn("px-2 py-3 font-medium", className)} aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button
         type="button"
         className="inline-flex items-center gap-1 rounded-sm uppercase tracking-wider hover:text-foreground"
