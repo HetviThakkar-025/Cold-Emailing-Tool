@@ -6,9 +6,21 @@ You upload a CV (or type your details). Proofr ranks a curated list of Indian st
 
 For each founder it then writes a deterministic draft in which every factual sentence links back to a line of your CV or to a stored, sourced field about the founder. A verifier re-reads the final text and flags anything it cannot trace.
 
-Proofr never emails founders. The only email it can send is a test copy to your own address.
+## Live demo
 
-No paid APIs, no API keys, no language models: everything runs locally with free libraries.
+**https://proofr-wxn6.onrender.com**
+
+- It runs on Render's free tier, so the first load after a period of inactivity takes about a minute while the service wakes up.
+- Test-send is intentionally not configured on the hosted app, so "Send test to myself" shows "SMTP not configured". This keeps the author's mailbox credentials off the server. Real test sends work when you run Proofr locally with SMTP set in `.env`.
+- Profile and tracker data belong to your browser session (a random id kept in the browser). They are not durable on the free tier: the disk resets whenever the service restarts or is redeployed. "Delete my data" on the Profile page removes your session's data at any time.
+
+## What Proofr will and won't do
+
+- **No email is ever sent to a founder.** Proofr has no code path that sends mail to a founder's address. You send real emails yourself, from your own mail client.
+- **Test-send goes only to `MY_EMAIL`.** "Send test to myself" delivers to the `MY_EMAIL` address set in `.env`, never to an address from the request or the founder record. A footer line names the founder the draft was meant for. Without `SMTP_HOST` and `MY_EMAIL`, it answers "SMTP not configured".
+- **No API keys and no language models at runtime.** Matching uses scikit-learn TF-IDF. Drafts come from deterministic templates and are checked by a rule-based verifier. Everything uses free, local libraries.
+- **Every email address has a status.** Each founder's address is labelled `verified` (printed on the company's own site), `likely` (a pattern inferred from addresses on the company's site, or accepted by an SMTP RCPT check, which never makes an address `verified`), `catch_all` (the domain accepts any address) or `unknown` (a guess with no evidence).
+- **No address is mailbox-verified.** The SMTP RCPT check is built and tested against a local test server, but it was not run on real domains, because outbound port 25 is blocked on the author's network. In the shipped data no address is `verified` or `catch_all`: 3 are `likely` and 52 are `unknown`. Confirm any address before you use it.
 
 ## How it works
 
@@ -44,7 +56,7 @@ Useful docs:
 
 ## Setup
 
-You need Python 3.12 and Node.js 20 or newer. Run every command from the repo root unless a step says otherwise.
+You need Python 3.12 and Node.js 20 or newer. Each block starts from the repo root. Run the backend and the frontend in two separate terminals.
 
 ### Windows (PowerShell)
 
@@ -52,12 +64,12 @@ You need Python 3.12 and Node.js 20 or newer. Run every command from the repo ro
 # backend
 cd backend
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1          # if scripts are blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 pip install -r requirements-dev.txt
 python seed.py                      # loads data/*.csv into backend/app.db
 uvicorn app.main:app --reload       # http://127.0.0.1:8000/api/health
 
-# frontend, in a second PowerShell window
+# frontend, in a second PowerShell window, from the repo root
 cd frontend
 npm install
 npm run dev                         # http://localhost:5173 (proxies /api to :8000)
@@ -74,7 +86,7 @@ pip install -r requirements-dev.txt
 python seed.py
 uvicorn app.main:app --reload
 
-# frontend, in a second terminal
+# frontend, in a second terminal, from the repo root
 cd frontend
 npm install
 npm run dev
@@ -102,7 +114,7 @@ Without SMTP settings the app works normally, and "Send test to myself" reports 
 
 ```bash
 cd backend
-python -m pytest -q
+python -m pytest -q          # 305 passed
 ```
 
 The tests are fully offline:
@@ -110,7 +122,7 @@ The tests are fully offline:
 - they never touch the network;
 - they blank any SMTP settings from `.env`.
 
-To check the frontend types, run `npx tsc --noEmit -p tsconfig.app.json` in `frontend/`.
+To check the frontend, run `npx tsc --noEmit -p tsconfig.app.json` and `npm run build` in `frontend/`. The build script runs the same type check first.
 
 ## Email pipeline and eval
 
@@ -152,13 +164,17 @@ docker build -t proofr .
 docker run --rm -p 8000:8000 proofr       # http://localhost:8000
 ```
 
-`render.yaml` deploys the same image as a free Render web service, with `/api/health` as the health check. On first start the app seeds itself from `data/`. Add the SMTP variables in the Render dashboard only if you want test sends.
+`render.yaml` deploys the same image as a free Render web service, with `/api/health` as the health check. On first start the app seeds itself from `data/`. The hosted demo leaves the SMTP variables unset on purpose. Add them in the Render dashboard only if you want test sends from a deployment.
 
 ## Limitations
 
-- **Port 25 is usually blocked.** Most home ISPs and cloud hosts block outbound port 25, so the optional SMTP RCPT check often can't run. Most addresses then stay `likely` or `unknown`, and only addresses printed on a company's own page are `verified`. Treat every unverified address as a guess.
-- **Small, curated dataset.** There are 25 startups and 55 founders, collected by hand with a source URL for each row. Rankings only reorder this list; Proofr does not discover new founders.
-- **Education data is sparse.** Few founders have education or past employers on record. A "same college" match is strong when it appears, but its absence means little.
-- **Free hosting resets the disk.** On Render's free plan (and similar hosts) the SQLite file is wiped on every deploy or restart. Startups and founders come back from `data/`, but profiles, drafts and tracker history do not, so tracker data is not durable there.
-- **Sessions are not accounts.** A random id in the browser keeps reviewers' data apart on a shared deployment. It is not authentication.
-- **Single-purpose demo.** The scoring weights are hand-picked assumptions, not measured. Drafts are deliberately plain templates. Real sending stays in your own mail client.
+- **Small, curated dataset.** There are 25 startups (5 in each of AI/ML, B2B SaaS, Climate Tech, Developer Tools and Fintech) and 55 founders. They were collected by hand, with a source URL for every row. Rankings only reorder this list; Proofr does not discover new founders.
+- **Sparse public background data.** Education is public for only 12 of the 55 founders, and past companies for 21. A "same college" or "shared employer" match is strong when it appears, but its absence means little.
+- **Missing cities.** 6 of the 25 startups have no city on record, so they can never produce a same-city match.
+- **One aggregator source.** `data/founders_enriched.csv` has one row (Decentro, Rohit Taneja) whose source is a founder-profile aggregator. That source is classed as `secondary`. It fills nothing, because the founder's own row in `founders.csv`, sourced from decentro.tech, already has education and past companies.
+- **No mailbox verification.** Outbound port 25 was blocked on the author's network, so the SMTP check never ran on real domains. No address is `verified` or `catch_all`: 3 are `likely` (a pattern from the company's own site) and 52 are `unknown`. Treat every address as unconfirmed.
+- **Free hosting resets the disk.** On Render's free plan the SQLite file is wiped on every restart or redeploy. Startups and founders come back from `data/`, but profiles, drafts and tracker history do not.
+- **Sessions are not accounts.** A random id in the browser keeps each visitor's data apart on a shared deployment. It is not authentication.
+- **Single-purpose demo.** The scoring weights are hand-picked assumptions, not measured. Drafts are deliberately plain templates, and real sending stays in your own mail client.
+- **Desktop-first UI.** The screens are designed for windows 1024px wide and up; small phone screens are not a target.
+- **Manually verified parts.** Only the author checked the Docker build and the layouts at 1024px and 1280px, by hand. The automated checks cover the backend tests, the eval, and the frontend type check and build.

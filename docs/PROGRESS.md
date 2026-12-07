@@ -164,3 +164,16 @@ Computed from a database freshly seeded from `data/*.csv` with `data/email_resul
   - Status counts are unchanged (3 likely, 52 unknown), and the 3 likely founders keep `email_evidence_url` = `https://convin.ai/privacy-policy`.
 - Tests: new `test_export_never_writes_personal_addresses_found_on_pages`. Export and status tests: 70 passed. Full backend suite: 305 passed.
 - `docs/pipeline.md` updated.
+
+## README for submission (done, screenshot not embedded)
+- Added "Live demo" (https://proofr-wxn6.onrender.com: free-tier wake-up, SMTP intentionally unset so test-send says "SMTP not configured", per-session data that does not survive restarts, "Delete my data").
+- Added "What Proofr will and won't do", checked against the code:
+  - test-send always sends to `MY_EMAIL` (`routers/emails.py`);
+  - `verified` is set only when an address is printed on the company's own page, and an SMTP accept gives at most `likely`;
+  - the SMTP check is tested only against a local aiosmtpd server;
+  - shipped data: 3 likely and 52 unknown.
+- Rewrote Limitations to match the data: 25 startups and 55 founders; education for 12 of 55 and past companies for 21; 6 startups with no city; desktop-first UI; Docker and the 1024/1280px layouts checked manually by the author only.
+  - Correction to the Part 5 note above: the Decentro (Rohit Taneja) row that cites a founder-profile aggregator is in `founders_enriched.csv` and is classed `secondary`. It fills nothing, because his `founders.csv` row (decentro.tech, primary) already has both fields.
+- Test count in README: 305 passed (run now). Setup is per-OS, and each block now says it starts from the repo root. Added the PowerShell execution-policy hint for `Activate.ps1`.
+- Not done: embedding `docs/test-send.png`. The file exists and is untracked but not ignored (no `.gitignore` change needed). However, it shows the owner's personal email address, full name, profile links and browser bookmarks, and its draft uses wording that has since been removed ("Recently I built…", "which is why Convin stood out to me").
+- README is UTF-8, with no BOM and LF line endings. It contains no secrets, personal email addresses or phone numbers.
