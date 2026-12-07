@@ -177,3 +177,54 @@ Computed from a database freshly seeded from `data/*.csv` with `data/email_resul
 - Test count in README: 305 passed (run now). Setup is per-OS, and each block now says it starts from the repo root. Added the PowerShell execution-policy hint for `Activate.ps1`.
 - Not done: embedding `docs/test-send.png`. The file exists and is untracked but not ignored (no `.gitignore` change needed). However, it shows the owner's personal email address, full name, profile links and browser bookmarks, and its draft uses wording that has since been removed ("Recently I built…", "which is why Convin stood out to me").
 - README is UTF-8, with no BOM and LF line endings. It contains no secrets, personal email addresses or phone numbers.
+
+## Data corrections (done)
+Cleared only filled cells; the rest of every row is unchanged.
+
+Fields cleared per row (`founders.csv` and `founders_enriched.csv` both checked, because enrichment fills any field left empty in `founders.csv`):
+
+| Row | Cleared | Count |
+|---|---|---|
+| `founders_enriched.csv` Sarvam AI / Vivek Raghavan | education, past_companies | 2 |
+| `founders_enriched.csv` Sarvam AI / Pratyush Kumar | education, past_companies | 2 |
+| `founders.csv` Sarvam AI founders | nothing (already empty) | 0 |
+| `startups.csv` Sarvam AI | nothing (stage unchanged) | 0 |
+| `startups.csv` Kombai | city | 1 |
+| `startups.csv` Dubverse | city | 1 |
+| Dubverse founders (both files) | nothing (already empty) | 0 |
+| `founders.csv` Decentro / Rohit Taneja | education | 1 |
+| `founders_enriched.csv` Decentro / Rohit Taneja | education | 1 |
+| Rohit Taneja past_companies | kept | 0 |
+| Convin founders (both files) | nothing (past_companies already empty) | 0 |
+
+Total: 9 cells. Convin founders keep their education.
+
+- The edited lines keep their original CSV quoting. The working-copy files were already CRLF, which is why plain `git diff` shows every line; `git diff --ignore-cr-at-eol` shows exactly the 6 edited lines.
+- Loader on a temporary database:
+  - 25 startups and 55 founders, `skipped=[]`, no warnings, no unmatched enrichment rows;
+  - enriched 6 (was 8), nothing-to-fill 19, empty 29;
+  - email results applied to 55 founders, with none unmatched or skipped.
+- New counts:
+
+  | Measure | Before | After |
+  |---|---|---|
+  | Founders with education | 12 | 9 |
+  | Founders with past companies | 21 | 19 |
+  | Both | 6 | 3 |
+  | Neither | 28 | 30 |
+  | Startups with no city | 6 | 8 |
+
+  The 8 startups with no city: Dubverse, Everstage, Kombai, Rocketlane, Sprih, Sprinto, Tartan, ToolJet.
+- Tests: `tests/test_seed.py::test_real_data_files_load_cleanly` pinned `enriched == 8`. It now expects 6 and also asserts each correction. Backend suite: 305 passed.
+- Eval:
+  - ranking is now 10/10 (was 9/10). p05-saas-delhi passes: with Sarvam no longer carrying IIT Delhi education, Scrut Automation (B2B SaaS) enters its top 5.
+  - Emails: 100/100 faithful, no CGPA/phone, distinct, and 90–130 words. p01's word range moved from 91–108 to 92–108.
+- Not changed (scope was data only): README still quotes the old numbers (9 of 10 ranking, education 12 of 55, past companies 21, 6 startups with no city). Its Decentro limitation also says that founder's row "already has education and past companies"; it now has past companies only.
+
+## README numbers after the data corrections (done)
+- README now says:
+  - eval ranking 10/10 (all 100 emails pass);
+  - education public for 9 of 55 founders and past companies for 19;
+  - 8 of 25 startups with no city.
+- The Decentro aggregator note now says the aggregator row fills nothing (its education was cleared, and `founders.csv` already supplies past companies), and that Rohit Taneja has no education on record.
+- README is still UTF-8.

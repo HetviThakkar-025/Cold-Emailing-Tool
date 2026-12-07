@@ -149,7 +149,7 @@ The eval checks that:
 - generated emails contain no unsupported claims and no CGPA or phone numbers;
 - every email is distinct and 90–130 words long.
 
-It reports real pass and fail counts. The current report shows 9 of 10 profiles passing the ranking check, and why the tenth does not.
+It reports real pass and fail counts. The current report shows all 10 profiles passing the ranking check, and all 100 generated emails passing the email checks.
 
 ## Deployment
 
@@ -169,9 +169,9 @@ docker run --rm -p 8000:8000 proofr       # http://localhost:8000
 ## Limitations
 
 - **Small, curated dataset.** There are 25 startups (5 in each of AI/ML, B2B SaaS, Climate Tech, Developer Tools and Fintech) and 55 founders. They were collected by hand, with a source URL for every row. Rankings only reorder this list; Proofr does not discover new founders.
-- **Sparse public background data.** Education is public for only 12 of the 55 founders, and past companies for 21. A "same college" or "shared employer" match is strong when it appears, but its absence means little.
-- **Missing cities.** 6 of the 25 startups have no city on record, so they can never produce a same-city match.
-- **One aggregator source.** `data/founders_enriched.csv` has one row (Decentro, Rohit Taneja) whose source is a founder-profile aggregator. That source is classed as `secondary`. It fills nothing, because the founder's own row in `founders.csv`, sourced from decentro.tech, already has education and past companies.
+- **Sparse public background data.** Education is public for only 9 of the 55 founders, and past companies for 19. A "same college" or "shared employer" match is strong when it appears, but its absence means little.
+- **Missing cities.** 8 of the 25 startups have no city on record, so they can never produce a same-city match.
+- **One aggregator source.** `data/founders_enriched.csv` has one row (Decentro, Rohit Taneja) whose source is a founder-profile aggregator. That source is classed as `secondary`. It fills nothing: its education was cleared, and the founder's own row in `founders.csv` (sourced from decentro.tech) already has past companies, so the aggregator's list is never used. Rohit Taneja has no education on record.
 - **No mailbox verification.** Outbound port 25 was blocked on the author's network, so the SMTP check never ran on real domains. No address is `verified` or `catch_all`: 3 are `likely` (a pattern from the company's own site) and 52 are `unknown`. Treat every address as unconfirmed.
 - **Free hosting resets the disk.** On Render's free plan the SQLite file is wiped on every restart or redeploy. Startups and founders come back from `data/`, but profiles, drafts and tracker history do not.
 - **Sessions are not accounts.** A random id in the browser keeps each visitor's data apart on a shared deployment. It is not authentication.

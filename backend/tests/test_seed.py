@@ -225,7 +225,17 @@ def test_real_data_files_load_cleanly(db):
     report = load_all(db, REPO_DATA)
     assert (report.startups_loaded, report.founders_loaded) == (25, 55)
     assert report.skipped == [] and report.enriched_unmatched == 0
-    assert report.enriched == 8
+    assert report.enriched == 6
+    # data corrections: no education/past companies for Sarvam and Dubverse founders, no city for
+    # Kombai and Dubverse, Rohit Taneja keeps past companies but has no education, Convin keeps education
+    by_name = {f.name: f for f in db.scalars(select(Founder))}
+    for name in ("Vivek Raghavan", "Pratyush Kumar", "Varshul Gupta", "Anuja Dhawan"):
+        assert not by_name[name].education and not by_name[name].past_companies
+    assert not by_name["Rohit Taneja"].education and by_name["Rohit Taneja"].past_companies == "Sony Japan; Mypoolin"
+    for name in ("Ashish Santhalia", "Bharat Patidar", "Atul Shree"):
+        assert by_name[name].education == "IIT Delhi" and not by_name[name].past_companies
+    for domain in ("kombai.com", "dubverse.ai"):
+        assert db.scalar(select(Startup).where(Startup.domain == domain)).city is None
     ishitva = db.scalar(select(Startup).where(Startup.domain == "ishitva.in"))
     assert ishitva.generic_email == "info@ishitva.in"
     assert all(f.email is None for f in ishitva.founders)
