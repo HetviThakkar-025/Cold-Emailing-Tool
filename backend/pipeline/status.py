@@ -104,7 +104,7 @@ def decide(founder_name: str, evidence: DomainEvidence) -> EmailDecision:
             method = f"pattern '{top}' inferred from {support} personal address(es) on {evidence.domain}"
             if total > support:
                 method += f" ({total - support} conflicting)"
-            return EmailDecision("likely", best.address, round(confidence, 2), method, None, entries)
+            return EmailDecision("likely", best.address, round(confidence, 2), method, proof[0]["url"], entries)
         # The inferred pattern needs a surname this founder lacks: fall through to guesses.
 
     entries = [

@@ -5,10 +5,11 @@
 FROM node:24-slim AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json* ./
-# npm ci needs a lockfile in sync with package.json; fall back to npm install if it is not.
-RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+# The repo's lockfile is written on Windows. Delete it inside the image and let npm resolve
+# Linux's own native binaries (Rollup, esbuild, Tailwind oxide). Never npm ci here.
+RUN rm -f package-lock.json && npm install --no-audit --no-fund
 COPY frontend/ ./
-RUN npm run build
+RUN rm -f package-lock.json && npm run build
 
 # ---- 2. backend -----------------------------------------------------------
 FROM python:3.12-slim

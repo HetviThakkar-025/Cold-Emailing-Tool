@@ -23,5 +23,6 @@ Modules:
 `pipeline/export.py` (`python -m pipeline.export`) writes the results to `data/email_results.json`:
 - per startup, keyed by domain: `mx_ok`, `mx_provider`, `generic_email`;
 - per founder, keyed by `domain|name`: address, status, confidence, method, evidence URL and candidates.
+- personal addresses seen on crawled pages are never written. Each candidate's evidence is reduced to `{pattern, url, count}` (for example `first.last`, the page, and how many addresses on it matched). Guessed candidate addresses and generic inboxes are kept. The database itself is unchanged.
 
 `app/bootstrap.py` uses `apply_results` to restore them when a fresh deployment seeds an empty database, so the crawler never has to run on the host.

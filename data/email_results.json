@@ -1,0 +1,3635 @@
+{
+  "format": 1,
+  "exported_at": "2026-12-07T08:42:01+00:00",
+  "startups": {
+    "sarvam.ai": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "bolna.ai": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "hello@bolna.ai"
+    },
+    "kroop.ai": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "info@kroop.ai"
+    },
+    "dubverse.ai": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "convin.ai": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "support@convin.ai"
+    },
+    "dhiwise.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "kombai.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "support@kombai.com"
+    },
+    "tooljet.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "hello@tooljet.com"
+    },
+    "facets.cloud": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "info@facets.cloud"
+    },
+    "devtron.ai": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "support@devtron.ai"
+    },
+    "sprinto.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "rocketlane.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "care@rocketlane.com"
+    },
+    "scrut.io": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "hiring@scrut.io"
+    },
+    "everstage.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "support@everstage.com"
+    },
+    "last9.io": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "decentro.tech": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "hello@decentro.tech"
+    },
+    "hyperface.co": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "castler.com": {
+      "mx_ok": true,
+      "mx_provider": "microsoft",
+      "generic_email": "info@castler.com"
+    },
+    "tartanhq.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "support@tartanhq.com"
+    },
+    "recurclub.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "satleolabs.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "info@satleolabs.com"
+    },
+    "ishitva.in": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "info@ishitva.in"
+    },
+    "blueskyhq.io": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "varaha.earth": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": null
+    },
+    "sprih.com": {
+      "mx_ok": true,
+      "mx_provider": "google",
+      "generic_email": "privacy@sprih.com"
+    }
+  },
+  "founders": {
+    "sarvam.ai|vivek raghavan": {
+      "name": "Vivek Raghavan",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "vivek@sarvam.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vivek.raghavan@sarvam.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vivekr@sarvam.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.raghavan@sarvam.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "raghavan@sarvam.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vivek_raghavan@sarvam.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "sarvam.ai|pratyush kumar": {
+      "name": "Pratyush Kumar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "pratyush@sarvam.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pratyush.kumar@sarvam.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pratyushk@sarvam.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.kumar@sarvam.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kumar@sarvam.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pratyush_kumar@sarvam.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "bolna.ai|maitreya wagh": {
+      "name": "Maitreya Wagh",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "maitreya@bolna.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "maitreya.wagh@bolna.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "maitreyaw@bolna.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "m.wagh@bolna.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "wagh@bolna.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "maitreya_wagh@bolna.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "bolna.ai|prateek sachan": {
+      "name": "Prateek Sachan",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "prateek@bolna.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prateek.sachan@bolna.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prateeks@bolna.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.sachan@bolna.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sachan@bolna.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prateek_sachan@bolna.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "kroop.ai|jyoti joshi": {
+      "name": "Jyoti Joshi",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "jyoti@kroop.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jyoti.joshi@kroop.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jyotij@kroop.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "j.joshi@kroop.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "joshi@kroop.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jyoti_joshi@kroop.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "dubverse.ai|varshul gupta": {
+      "name": "Varshul Gupta",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "varshul@dubverse.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "varshul.gupta@dubverse.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "varshulg@dubverse.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.gupta@dubverse.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "gupta@dubverse.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "varshul_gupta@dubverse.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "dubverse.ai|anuja dhawan": {
+      "name": "Anuja Dhawan",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "anuja@dubverse.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "anuja.dhawan@dubverse.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "anujad@dubverse.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.dhawan@dubverse.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "dhawan@dubverse.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "anuja_dhawan@dubverse.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "convin.ai|ashish santhalia": {
+      "name": "Ashish Santhalia",
+      "email": "ashish.santhalia@convin.ai",
+      "email_status": "likely",
+      "email_confidence": 0.6,
+      "email_method": "pattern 'first.last' inferred from 1 personal address(es) on convin.ai",
+      "email_evidence_url": "https://convin.ai/privacy-policy",
+      "candidates": [
+        {
+          "address": "ashish.santhalia@convin.ai",
+          "pattern": "first.last",
+          "rank": 1,
+          "confidence": 0.6,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": [
+            {
+              "pattern": "first.last",
+              "url": "https://convin.ai/privacy-policy",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "address": "ashish@convin.ai",
+          "pattern": "first",
+          "rank": 2,
+          "confidence": 0.1,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ashishs@convin.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.santhalia@convin.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "santhalia@convin.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.03,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ashish_santhalia@convin.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.02,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "convin.ai|bharat patidar": {
+      "name": "Bharat Patidar",
+      "email": "bharat.patidar@convin.ai",
+      "email_status": "likely",
+      "email_confidence": 0.6,
+      "email_method": "pattern 'first.last' inferred from 1 personal address(es) on convin.ai",
+      "email_evidence_url": "https://convin.ai/privacy-policy",
+      "candidates": [
+        {
+          "address": "bharat.patidar@convin.ai",
+          "pattern": "first.last",
+          "rank": 1,
+          "confidence": 0.6,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": [
+            {
+              "pattern": "first.last",
+              "url": "https://convin.ai/privacy-policy",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "address": "bharat@convin.ai",
+          "pattern": "first",
+          "rank": 2,
+          "confidence": 0.1,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "bharatp@convin.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "b.patidar@convin.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "patidar@convin.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.03,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "bharat_patidar@convin.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.02,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "convin.ai|atul shree": {
+      "name": "Atul Shree",
+      "email": "atul.shree@convin.ai",
+      "email_status": "likely",
+      "email_confidence": 0.6,
+      "email_method": "pattern 'first.last' inferred from 1 personal address(es) on convin.ai",
+      "email_evidence_url": "https://convin.ai/privacy-policy",
+      "candidates": [
+        {
+          "address": "atul.shree@convin.ai",
+          "pattern": "first.last",
+          "rank": 1,
+          "confidence": 0.6,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": [
+            {
+              "pattern": "first.last",
+              "url": "https://convin.ai/privacy-policy",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "address": "atul@convin.ai",
+          "pattern": "first",
+          "rank": 2,
+          "confidence": 0.1,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "atuls@convin.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.shree@convin.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "shree@convin.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.03,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "atul_shree@convin.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.02,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "dhiwise.com|vishal virani": {
+      "name": "Vishal Virani",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "vishal@dhiwise.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vishal.virani@dhiwise.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vishalv@dhiwise.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.virani@dhiwise.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "virani@dhiwise.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vishal_virani@dhiwise.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "dhiwise.com|rahul shingala": {
+      "name": "Rahul Shingala",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "rahul@dhiwise.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rahul.shingala@dhiwise.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rahuls@dhiwise.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.shingala@dhiwise.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "shingala@dhiwise.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rahul_shingala@dhiwise.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "kombai.com|dipanjan dey": {
+      "name": "Dipanjan Dey",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "dipanjan@kombai.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "dipanjan.dey@kombai.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "dipanjand@kombai.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "d.dey@kombai.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "dey@kombai.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "dipanjan_dey@kombai.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "kombai.com|abhijit bhole": {
+      "name": "Abhijit Bhole",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "abhijit@kombai.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhijit.bhole@kombai.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhijitb@kombai.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.bhole@kombai.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "bhole@kombai.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhijit_bhole@kombai.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "tooljet.com|navaneeth padanna kalathil": {
+      "name": "Navaneeth Padanna Kalathil",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "navaneeth@tooljet.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "navaneeth.kalathil@tooljet.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "navaneethk@tooljet.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "n.kalathil@tooljet.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kalathil@tooljet.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "navaneeth_kalathil@tooljet.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "facets.cloud|pravanjan choudhury": {
+      "name": "Pravanjan Choudhury",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "pravanjan@facets.cloud",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pravanjan.choudhury@facets.cloud",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pravanjanc@facets.cloud",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.choudhury@facets.cloud",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "choudhury@facets.cloud",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pravanjan_choudhury@facets.cloud",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "facets.cloud|anshul sao": {
+      "name": "Anshul Sao",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "anshul@facets.cloud",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "anshul.sao@facets.cloud",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "anshuls@facets.cloud",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.sao@facets.cloud",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sao@facets.cloud",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "anshul_sao@facets.cloud",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "facets.cloud|rohit raveendran": {
+      "name": "Rohit Raveendran",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "rohit@facets.cloud",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohit.raveendran@facets.cloud",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohitr@facets.cloud",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.raveendran@facets.cloud",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "raveendran@facets.cloud",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohit_raveendran@facets.cloud",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "devtron.ai|prashant ghildiyal": {
+      "name": "Prashant Ghildiyal",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "prashant@devtron.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prashant.ghildiyal@devtron.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prashantg@devtron.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.ghildiyal@devtron.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ghildiyal@devtron.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prashant_ghildiyal@devtron.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "devtron.ai|nishant kumar": {
+      "name": "Nishant Kumar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "nishant@devtron.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "nishant.kumar@devtron.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "nishantk@devtron.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "n.kumar@devtron.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kumar@devtron.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "nishant_kumar@devtron.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "devtron.ai|rajesh razdan": {
+      "name": "Rajesh Razdan",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "rajesh@devtron.ai",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rajesh.razdan@devtron.ai",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rajeshr@devtron.ai",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.razdan@devtron.ai",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "razdan@devtron.ai",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rajesh_razdan@devtron.ai",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "sprinto.com|girish redekar": {
+      "name": "Girish Redekar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "girish@sprinto.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "girish.redekar@sprinto.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "girishr@sprinto.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "g.redekar@sprinto.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "redekar@sprinto.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "girish_redekar@sprinto.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "sprinto.com|raghuveer kancherla": {
+      "name": "Raghuveer Kancherla",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "raghuveer@sprinto.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "raghuveer.kancherla@sprinto.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "raghuveerk@sprinto.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.kancherla@sprinto.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kancherla@sprinto.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "raghuveer_kancherla@sprinto.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "rocketlane.com|srikrishnan ganesan": {
+      "name": "Srikrishnan Ganesan",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "srikrishnan@rocketlane.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "srikrishnan.ganesan@rocketlane.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "srikrishnang@rocketlane.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "s.ganesan@rocketlane.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ganesan@rocketlane.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "srikrishnan_ganesan@rocketlane.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "rocketlane.com|vignesh girishankar": {
+      "name": "Vignesh Girishankar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "vignesh@rocketlane.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vignesh.girishankar@rocketlane.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vigneshg@rocketlane.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.girishankar@rocketlane.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "girishankar@rocketlane.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vignesh_girishankar@rocketlane.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "rocketlane.com|deepak bala": {
+      "name": "Deepak Bala",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "deepak@rocketlane.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "deepak.bala@rocketlane.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "deepakb@rocketlane.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "d.bala@rocketlane.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "bala@rocketlane.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "deepak_bala@rocketlane.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "scrut.io|aayush ghosh choudhury": {
+      "name": "Aayush Ghosh Choudhury",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "aayush@scrut.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "aayush.choudhury@scrut.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "aayushc@scrut.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.choudhury@scrut.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "choudhury@scrut.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "aayush_choudhury@scrut.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "scrut.io|jayesh gadewar": {
+      "name": "Jayesh Gadewar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "jayesh@scrut.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jayesh.gadewar@scrut.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jayeshg@scrut.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "j.gadewar@scrut.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "gadewar@scrut.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jayesh_gadewar@scrut.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "scrut.io|kush kaushik": {
+      "name": "Kush Kaushik",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "kush@scrut.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kush.kaushik@scrut.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kushk@scrut.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "k.kaushik@scrut.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kaushik@scrut.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kush_kaushik@scrut.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "everstage.com|siva rajamani": {
+      "name": "Siva Rajamani",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "siva@everstage.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "siva.rajamani@everstage.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sivar@everstage.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "s.rajamani@everstage.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rajamani@everstage.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "siva_rajamani@everstage.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "everstage.com|vivek suriyamoorthy": {
+      "name": "Vivek Suriyamoorthy",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "vivek@everstage.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vivek.suriyamoorthy@everstage.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "viveks@everstage.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.suriyamoorthy@everstage.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "suriyamoorthy@everstage.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vivek_suriyamoorthy@everstage.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "last9.io|nishant modak": {
+      "name": "Nishant Modak",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "nishant@last9.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "nishant.modak@last9.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "nishantm@last9.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "n.modak@last9.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "modak@last9.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "nishant_modak@last9.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "last9.io|piyush verma": {
+      "name": "Piyush Verma",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "piyush@last9.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "piyush.verma@last9.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "piyushv@last9.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.verma@last9.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "verma@last9.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "piyush_verma@last9.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "decentro.tech|rohit taneja": {
+      "name": "Rohit Taneja",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "rohit@decentro.tech",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohit.taneja@decentro.tech",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohitt@decentro.tech",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.taneja@decentro.tech",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "taneja@decentro.tech",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohit_taneja@decentro.tech",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "decentro.tech|pratik daudkhane": {
+      "name": "Pratik Daudkhane",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "pratik@decentro.tech",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pratik.daudkhane@decentro.tech",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pratikd@decentro.tech",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.daudkhane@decentro.tech",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "daudkhane@decentro.tech",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pratik_daudkhane@decentro.tech",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "hyperface.co|ramanathan r.v.": {
+      "name": "Ramanathan R.V.",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "ramanathan@hyperface.co",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ramanathanr@hyperface.co",
+          "pattern": "firstl",
+          "rank": 2,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "hyperface.co|aishwarya jaishankar": {
+      "name": "Aishwarya Jaishankar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "aishwarya@hyperface.co",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "aishwarya.jaishankar@hyperface.co",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "aishwaryaj@hyperface.co",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.jaishankar@hyperface.co",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jaishankar@hyperface.co",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "aishwarya_jaishankar@hyperface.co",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "castler.com|vineet singh": {
+      "name": "Vineet Singh",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "vineet@castler.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vineet.singh@castler.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vineets@castler.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.singh@castler.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "singh@castler.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vineet_singh@castler.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "tartanhq.com|pramey jain": {
+      "name": "Pramey Jain",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "pramey@tartanhq.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pramey.jain@tartanhq.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "prameyj@tartanhq.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "p.jain@tartanhq.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jain@tartanhq.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "pramey_jain@tartanhq.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "tartanhq.com|meet semlani": {
+      "name": "Meet Semlani",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "meet@tartanhq.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "meet.semlani@tartanhq.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "meets@tartanhq.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "m.semlani@tartanhq.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "semlani@tartanhq.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "meet_semlani@tartanhq.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "recurclub.com|eklavya gupta": {
+      "name": "Eklavya Gupta",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "eklavya@recurclub.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "eklavya.gupta@recurclub.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "eklavyag@recurclub.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "e.gupta@recurclub.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "gupta@recurclub.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "eklavya_gupta@recurclub.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "recurclub.com|abhinav sherwal": {
+      "name": "Abhinav Sherwal",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "abhinav@recurclub.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhinav.sherwal@recurclub.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhinavs@recurclub.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.sherwal@recurclub.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sherwal@recurclub.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhinav_sherwal@recurclub.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "satleolabs.com|shravan singh bhati": {
+      "name": "Shravan Singh Bhati",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "shravan@satleolabs.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "shravan.bhati@satleolabs.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "shravanb@satleolabs.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "s.bhati@satleolabs.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "bhati@satleolabs.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "shravan_bhati@satleolabs.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "satleolabs.com|ranendu ghosh": {
+      "name": "Ranendu Ghosh",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "ranendu@satleolabs.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ranendu.ghosh@satleolabs.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ranendug@satleolabs.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.ghosh@satleolabs.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ghosh@satleolabs.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ranendu_ghosh@satleolabs.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "satleolabs.com|urmil bakhai": {
+      "name": "Urmil Bakhai",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "urmil@satleolabs.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "urmil.bakhai@satleolabs.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "urmilb@satleolabs.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "u.bakhai@satleolabs.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "bakhai@satleolabs.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "urmil_bakhai@satleolabs.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "ishitva.in|sandip singh": {
+      "name": "Sandip Singh",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "sandip@ishitva.in",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sandip.singh@ishitva.in",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sandips@ishitva.in",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "s.singh@ishitva.in",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "singh@ishitva.in",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "sandip_singh@ishitva.in",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "ishitva.in|jitesh dadlani": {
+      "name": "Jitesh Dadlani",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "jitesh@ishitva.in",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jitesh.dadlani@ishitva.in",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jiteshd@ishitva.in",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "j.dadlani@ishitva.in",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "dadlani@ishitva.in",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jitesh_dadlani@ishitva.in",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "blueskyhq.io|abhilasha purwar": {
+      "name": "Abhilasha Purwar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "abhilasha@blueskyhq.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhilasha.purwar@blueskyhq.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhilashap@blueskyhq.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.purwar@blueskyhq.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "purwar@blueskyhq.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "abhilasha_purwar@blueskyhq.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "blueskyhq.io|kshitij purwar": {
+      "name": "Kshitij Purwar",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "kshitij@blueskyhq.io",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kshitij.purwar@blueskyhq.io",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kshitijp@blueskyhq.io",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "k.purwar@blueskyhq.io",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "purwar@blueskyhq.io",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kshitij_purwar@blueskyhq.io",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "varaha.earth|madhur jain": {
+      "name": "Madhur Jain",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "madhur@varaha.earth",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "madhur.jain@varaha.earth",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "madhurj@varaha.earth",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "m.jain@varaha.earth",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "jain@varaha.earth",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "madhur_jain@varaha.earth",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "varaha.earth|ankita garg": {
+      "name": "Ankita Garg",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "ankita@varaha.earth",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ankita.garg@varaha.earth",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ankitag@varaha.earth",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.garg@varaha.earth",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "garg@varaha.earth",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "ankita_garg@varaha.earth",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "varaha.earth|vishal kuchanur": {
+      "name": "Vishal Kuchanur",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "vishal@varaha.earth",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vishal.kuchanur@varaha.earth",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vishalk@varaha.earth",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "v.kuchanur@varaha.earth",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "kuchanur@varaha.earth",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "vishal_kuchanur@varaha.earth",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "sprih.com|akash keshav": {
+      "name": "Akash Keshav",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "akash@sprih.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "akash.keshav@sprih.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "akashk@sprih.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "a.keshav@sprih.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "keshav@sprih.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "akash_keshav@sprih.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "sprih.com|hemant joshi": {
+      "name": "Hemant Joshi",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "hemant@sprih.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "hemant.joshi@sprih.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "hemantj@sprih.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "h.joshi@sprih.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "joshi@sprih.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "hemant_joshi@sprih.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    },
+    "sprih.com|rohit toshniwal": {
+      "name": "Rohit Toshniwal",
+      "email": null,
+      "email_status": "unknown",
+      "email_confidence": 0.16,
+      "email_method": "guess: no pattern evidence on domain (ranked by assumed priors)",
+      "email_evidence_url": null,
+      "candidates": [
+        {
+          "address": "rohit@sprih.com",
+          "pattern": "first",
+          "rank": 1,
+          "confidence": 0.16,
+          "is_guess": true,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohit.toshniwal@sprih.com",
+          "pattern": "first.last",
+          "rank": 2,
+          "confidence": 0.13,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohitt@sprih.com",
+          "pattern": "firstl",
+          "rank": 3,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "r.toshniwal@sprih.com",
+          "pattern": "f.last",
+          "rank": 4,
+          "confidence": 0.06,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "toshniwal@sprih.com",
+          "pattern": "last",
+          "rank": 5,
+          "confidence": 0.05,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        },
+        {
+          "address": "rohit_toshniwal@sprih.com",
+          "pattern": "first_last",
+          "rank": 6,
+          "confidence": 0.04,
+          "is_guess": false,
+          "smtp": null,
+          "evidence": []
+        }
+      ]
+    }
+  }
+}

@@ -26,6 +26,9 @@ dist/
 # Pipeline scratch output (email_results.json and eval_report.md are meant to be committed)
 data/email_report.md
 
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json
+
 # OS / editor
 .DS_Store
 Thumbs.db

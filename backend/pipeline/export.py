@@ -6,7 +6,9 @@ Usage (from backend/):
 The file holds, per startup (keyed by domain): mx_ok, mx_provider, generic_email; and per
 founder (keyed by "<domain>|<founder name>"): email, email_status, email_confidence,
 email_method, email_evidence_url and the ranked candidates. Only public pipeline output is
-exported: no profile or outreach data.
+exported: no profile or outreach data. Personal addresses seen on crawled pages are never
+written: each candidate's evidence is reduced to {pattern, url, count} (see redact_evidence).
+Guessed candidate addresses and generic company inboxes are kept.
 """
 
 from __future__ import annotations
@@ -32,6 +34,30 @@ def founder_key(domain: str, name: str) -> str:
     return f"{domain.strip().lower()}|{' '.join(name.split()).casefold()}"
 
 
+def evidence_url(founder: Founder) -> str | None:
+    """The founder's evidence page; for rows stored before it was recorded on `likely` decisions,
+    the first page cited by the chosen candidate (no network: read from the stored candidates)."""
+    if founder.email_evidence_url:
+        return founder.email_evidence_url
+    for cand in founder.email_candidates or []:
+        if founder.email and cand.get("address") == founder.email:
+            urls = [e.get("url") for e in cand.get("evidence") or [] if e.get("url")]
+            return urls[0] if urls else None
+    return None
+
+
+def redact_evidence(candidate: dict) -> dict:
+    """The candidate with its evidence reduced to the inferred pattern, the page and how many
+    personal addresses on that page supported it. The addresses themselves are dropped."""
+    counts: dict[str, int] = {}
+    for e in candidate.get("evidence") or []:
+        url = e.get("url")
+        if url:
+            counts[url] = counts.get(url, 0) + int(e.get("count", 1))
+    evidence = [{"pattern": candidate.get("pattern"), "url": url, "count": n} for url, n in counts.items()]
+    return {**candidate, "evidence": evidence}
+
+
 def export_results(db: Session) -> dict:
     startups: dict[str, dict] = {}
     founders: dict[str, dict] = {}
@@ -44,8 +70,8 @@ def export_results(db: Session) -> dict:
                 "email_status": f.email_status,
                 "email_confidence": f.email_confidence,
                 "email_method": f.email_method,
-                "email_evidence_url": f.email_evidence_url,
-                "candidates": f.email_candidates,
+                "email_evidence_url": evidence_url(f),
+                "candidates": [redact_evidence(c) for c in f.email_candidates or []],
             }
     return {
         "format": FORMAT_VERSION,

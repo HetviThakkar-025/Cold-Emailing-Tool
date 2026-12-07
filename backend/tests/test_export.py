@@ -60,6 +60,20 @@ def test_export_shape(make_db):
     assert set(data) == {"format", "exported_at", "startups", "founders"}
 
 
+def test_export_fills_missing_likely_evidence_url_from_stored_candidates(make_db):
+    db = make_db("ev.db")
+    f = _simulate_pipeline(db)
+    f.email_evidence_url = None
+    f.email_candidates_json = json.dumps([{"address": "maitreya@bolna.ai", "pattern": "first", "rank": 1,
+                                           "confidence": 0.6, "is_guess": False, "smtp": None,
+                                           "evidence": [{"address": "x@bolna.ai", "url": "https://www.bolna.ai/contact"}]}])
+    db.commit()
+    entry = export.export_results(db)["founders"][export.founder_key("bolna.ai", "Maitreya Wagh")]
+    assert entry["email_evidence_url"] == "https://www.bolna.ai/contact"
+    others = [v for k, v in export.export_results(db)["founders"].items() if v["email"] is None]
+    assert all(v["email_evidence_url"] is None for v in others)
+
+
 def test_apply_restores_results_on_fresh_db(make_db, tmp_path):
     src = make_db("src.db")
     _simulate_pipeline(src)
@@ -174,3 +188,32 @@ def test_app_runs_without_env_and_test_send_reports_smtp_not_configured():
         assert c.get("/api/health").json() == {"status": "ok"}
         r = c.post("/api/emails/test-send", json={"outreach_id": 1})
         assert r.status_code == 503 and "SMTP not configured" in r.json()["detail"]
+
+
+def test_export_never_writes_personal_addresses_found_on_pages(make_db):
+    db = make_db("redact.db")
+    f = _simulate_pipeline(db)
+    f.email_candidates_json = json.dumps([
+        {"address": "maitreya.wagh@bolna.ai", "pattern": "first.last", "rank": 1, "confidence": 0.6, "is_guess": False,
+         "smtp": None, "evidence": [{"address": "priya.nair@bolna.ai", "url": "https://www.bolna.ai/privacy"},
+                                    {"address": "ravi.iyer@bolna.ai", "url": "https://www.bolna.ai/privacy"},
+                                    {"address": "asha.rao@bolna.ai", "url": "https://www.bolna.ai/team"}]},
+        {"address": "maitreya@bolna.ai", "pattern": "first", "rank": 2, "confidence": 0.05, "is_guess": False,
+         "smtp": None, "evidence": []},
+    ])
+    db.commit()
+    data = export.export_results(db)
+    text = json.dumps(data)
+    for seen in ("priya.nair@", "ravi.iyer@", "asha.rao@"):
+        assert seen not in text
+    entry = data["founders"][export.founder_key("bolna.ai", "Maitreya Wagh")]
+    top, second = entry["candidates"]
+    assert top["address"] == "maitreya.wagh@bolna.ai"  # guessed candidates are kept
+    assert top["evidence"] == [
+        {"pattern": "first.last", "url": "https://www.bolna.ai/privacy", "count": 2},
+        {"pattern": "first.last", "url": "https://www.bolna.ai/team", "count": 1},
+    ]
+    assert second["address"] == "maitreya@bolna.ai" and second["evidence"] == []
+    assert data["startups"]["bolna.ai"]["generic_email"] == "hello@bolna.ai"  # generic inbox kept
+    # re-exporting an already-redacted file keeps the counts
+    assert export.redact_evidence(top) == top

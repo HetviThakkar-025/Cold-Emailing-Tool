@@ -1,6 +1,6 @@
 """Mini eval of matching and email drafting on synthetic profiles.
 
-Usage (from backend/):
+Usage (from backend/, or `python backend/eval/run_eval.py` from the repo root):
     python -m eval.run_eval                     # prints a table, writes data/eval_report.md
     python -m eval.run_eval --emails-per-profile 20
 
@@ -23,7 +23,10 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from sqlalchemy import create_engine, select
+if __package__ in (None, ""):  # run as a file (python backend/eval/run_eval.py): make backend/ importable
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from sqlalchemy import create_engine, select  # noqa: E402
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import init_db

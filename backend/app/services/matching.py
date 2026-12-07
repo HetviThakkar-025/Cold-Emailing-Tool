@@ -293,6 +293,9 @@ _ACRONYMS = {"ai", "ml", "nlp", "llm", "api", "sdk", "gpu", "ui", "ux", "iot", "
              "kyc", "upi", "emr", "ev", "b2b", "gis", "sql", "aws", "ci", "cd", "ar", "vr", "hr"}
 
 
+_MIXED_CASE = {"saas": "SaaS", "paas": "PaaS", "fintech": "fintech", "devops": "DevOps", "genai": "GenAI"}
+
+
 def _letters(text: str) -> str:
     return re.sub(r"[^a-z0-9+#]", "", text.lower())
 
@@ -304,6 +307,8 @@ def display_term(term: str) -> str:
             return skill
 
     def word(w: str) -> str:
+        if w in _MIXED_CASE:
+            return _MIXED_CASE[w]
         if w in _ACRONYMS:
             return w.upper()
         if w.endswith("s") and w[:-1] in _ACRONYMS:

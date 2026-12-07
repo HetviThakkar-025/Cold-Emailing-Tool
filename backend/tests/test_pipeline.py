@@ -312,6 +312,7 @@ def test_status_likely_from_inferred_pattern():
     top = d.candidates[0]
     assert top["evidence"] == [{"address": f"priya.nair@{DOMAIN}", "url": f"https://{DOMAIN}/team"}]
     assert all(c["confidence"] <= 0.1 for c in d.candidates[1:])
+    assert d.evidence_url == f"https://{DOMAIN}/team"  # the page the pattern was inferred from
 
 
 def test_status_likely_needs_mx():

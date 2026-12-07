@@ -96,3 +96,71 @@
   - Frontend `tsc` and `npm run build` pass in `~/proofr-fe-check`.
 - Failed: nothing outstanding. The new layouts have not been checked in a real browser at 1024 or 1280px; widths were reasoned from the CSS only.
 
+
+## Final pass, Part 1: Dockerfile (done, image not built)
+- The frontend stage now runs `rm -f package-lock.json && npm install --no-audit --no-fund`; there is no `npm ci` anywhere. The repo lockfile is not modified. README and BLOCKERS updated.
+- Read-through of `Dockerfile` and `render.yaml`:
+  - Start command: `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}` from `/app/backend`.
+  - Inside the image `ROOT_DIR` is `/app`, so the app serves `/app/frontend/dist` (copied from the Node stage) and seeds from `/app/data`.
+  - With no `.env`, pydantic-settings ignores the missing file and all settings have defaults.
+  - Render health check is `/api/health`, and the Docker HEALTHCHECK hits the same path on `$PORT`.
+- Not verified: Docker is not available in WSL (Docker Desktop integration is off); not installed, per instructions.
+
+## Final pass, Part 2: data and export (done)
+- `python -m pipeline.export` was run from the existing `backend/app.db` only. It reads the database and writes JSON, with no network calls.
+- Result: `data/email_results.json` is valid JSON (format 1) with 25 startups and 55 founders. Email status: 3 likely, 52 unknown.
+- Personal data in the file:
+  - founder names, all present in the CSVs;
+  - 326 candidate addresses built from those names plus each startup's own domain;
+  - 17 generic company inboxes;
+  - one non-founder address seen on a company's public privacy-policy page, cited as evidence for the 3 likely Convin founders.
+  - There are no profile or outreach rows and no phone numbers.
+- Fixed: `likely` decisions now record the page the pattern came from as `email_evidence_url`. Previously it was only inside the candidate's evidence.
+  - `pipeline/status.py` sets it for future runs. `pipeline/export.py` fills it from the stored candidates for existing rows, with no re-crawl.
+  - 2 tests added.
+- Empty-database start (TestClient, temporary `DATABASE_URL`, SMTP blank):
+  - the app seeded 25 startups and 55 founders, applied the email results to 55 founders, and gave 3 likely and 52 unknown;
+  - 25 startups have `mx_ok`; `/api/health` returns 200; `/api/matches` with no profile returns 409;
+  - with `FRONTEND_DIST` pointing at a built dist, `/`, `/people/12` and `/tracker` serve index.html, and unknown `/api/*` returns 404.
+
+## Final pass, Part 3: repo hygiene (done, read-only apart from small fixes)
+- `git ls-files` tracks no `.env`, `*.db`, `node_modules`, `dist`, `.venv`, PDFs or `.claude/settings.local.json`; only `.env.example` matches. The one untracked, not-ignored file is `data/email_results.json`, which is meant to be committed. `.env`, `backend/app.db`, `backend/.venv`, `frontend/node_modules` and `data/email_report.md` are ignored.
+- Secret scan (tracked and untracked files):
+  - no passwords, API keys, tokens or private keys;
+  - no copy of the owner's email address;
+  - the only phone-shaped strings are placeholder numbers in tests (`98765 43210`, `90000 00000`).
+  - The ignored `.env` holds real SMTP values. It is not tracked and is excluded from the Docker image by `.dockerignore`.
+- Added `.claude/settings.local.json` to `.gitignore`. `.env.example` lists every setting in `app/config.py` plus `PORT`.
+- README checks:
+  - It is valid UTF-8 (no BOM, LF line endings).
+  - Its commands exist: `requirements-dev.txt`, `seed.py`, `pipeline.run_emails`, `pipeline.export`, `eval.run_eval`, and the npm scripts `dev` and `build`.
+  - Fixed: `python backend/eval/run_eval.py` from the repo root failed with `ModuleNotFoundError: app`. The script now adds `backend/` to `sys.path` when run as a file, and the README mentions that form.
+
+## Final pass, Part 4: tests and checks (done)
+- Backend: 304 passed, 0 failed (`python -m pytest -q` in `backend/`). New since last pass: evidence-URL tests for export and status, and a display-casing test ("SaaS", not "SAAS").
+- Eval (`python backend/eval/run_eval.py`):
+  - ranking 9/10 profiles; unsupported-claim check 100/100 emails; CGPA/phone 100/100; distinct 100/100; 90–130 words 100/100.
+  - It exits 1 because p05 misses the ranking check: its top 5 are IIT Delhi alumni at Bengaluru AI/ML startups, and the first B2B SaaS founder is #7.
+- Frontend (in `~/proofr-fe-check`): `tsc --noEmit -p tsconfig.app.json` exit 0; `npm run build` exit 0 (401 kB JS, 46 kB CSS).
+
+## Final pass, Part 5: methodology numbers (done)
+Computed from a database freshly seeded from `data/*.csv` with `data/email_results.json` applied; `backend/app.db` has the same 25/55 rows.
+- 25 startups and 55 founders. Each sector has 5 startups. Founders per sector: AI/ML 10, B2B SaaS 12, Climate Tech 13, Developer Tools 11, Fintech 9.
+- Education and past companies use `education` and `past_companies` from `founders.csv`, filled where empty by the same columns in `founders_enriched.csv` (8 founders enriched). Counts: education 12, past companies 21, both 6, neither 28.
+- Startups in Gujarat: 4 (Ahmedabad 3, Surat 1). 6 startups have no city on record.
+- Founder `source_kind`: primary 36, secondary 19.
+- No row cites humantic.ai, LinkedIn, RocketReach, Crunchbase or ZoomInfo; `linkedin_url` is empty in every row. One enrichment row cites a founder-profile site: Rohit Taneja (Decentro), education and past companies, `https://foundertrace.com/founders/rohit-taneja/`. Left unchanged for the owner to decide.
+- Maitreya Wagh (Bolna): education and past companies are both empty.
+- Email status: likely 3, unknown 52, verified 0, catch-all 0.
+
+## Export redaction (done)
+- `pipeline/export.py` no longer writes any personal address found on a crawled page. `redact_evidence()` reduces each candidate's evidence to `{pattern, url, count}`, for example `{"pattern": "first.last", "url": "https://convin.ai/privacy-policy", "count": 1}`. It is idempotent on an already-redacted file.
+  - Kept unchanged: the 326 guessed candidates and the generic inboxes. The database still holds the raw evidence; only the exported file is redacted.
+- Re-ran `python -m pipeline.export` from the existing `backend/app.db` (no crawling, no network).
+- Checked the file against the database:
+  - none of the 8 personal addresses recorded in `email_sightings` and candidate evidence appears in it;
+  - every one of the 341 addresses in it is a guessed candidate (325 distinct across 326 entries) or a generic inbox (16);
+  - no evidence entry has an `address` key.
+  - Status counts are unchanged (3 likely, 52 unknown), and the 3 likely founders keep `email_evidence_url` = `https://convin.ai/privacy-policy`.
+- Tests: new `test_export_never_writes_personal_addresses_found_on_pages`. Export and status tests: 70 passed. Full backend suite: 305 passed.
+- `docs/pipeline.md` updated.

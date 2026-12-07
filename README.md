@@ -122,6 +122,7 @@ python -m pipeline.run_emails --smtp       # also RCPT-check candidates (needs o
 python -m pipeline.export                  # data/email_results.json, used to seed deployments
 
 python -m eval.run_eval                    # 10 synthetic profiles → table + data/eval_report.md
+                                           # (or, from the repo root: python backend/eval/run_eval.py)
 ```
 
 The crawler follows these rules:
@@ -141,7 +142,7 @@ It reports real pass and fail counts. The current report shows 9 of 10 profiles 
 ## Deployment
 
 The `Dockerfile` is multi-stage:
-1. A Node stage builds the frontend.
+1. A Node stage builds the frontend. It deletes `package-lock.json` inside the image and runs `npm install` (not `npm ci`), so Linux resolves its own native binaries.
 2. A Python stage runs uvicorn on `$PORT` and serves `frontend/dist`.
 
 The image runs without a `.env`. `.env` files, databases and PDFs are excluded from the image.

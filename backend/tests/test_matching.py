@@ -315,3 +315,9 @@ def test_matches_api_ranks_with_evidence_and_filters(client):
     found = client.get("/api/matches", params={"q": "sarvam"}).json()
     assert {m["startup"]["name"] for m in found} == {"Sarvam AI"}
     assert client.get("/api/matches", params={"status": "bogus"}).status_code == 422
+
+
+def test_display_term_casing():
+    from app.services.matching import display_term
+    assert [display_term(t) for t in ("ci cd", "llms", "ai", "saas", "speech recognition")] == [
+        "CI/CD", "LLMs", "AI", "SaaS", "speech recognition"]
