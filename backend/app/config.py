@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{(ROOT_DIR / 'backend' / 'app.db').as_posix()}"
     frontend_dist: Path = ROOT_DIR / "frontend" / "dist"
     cors_origins: str = "http://localhost:5173"
+    # Load data/*.csv (and data/email_results.json) on startup when the database has no startups.
+    seed_on_start: bool = True
 
     smtp_host: str = ""
     smtp_port: int = 587

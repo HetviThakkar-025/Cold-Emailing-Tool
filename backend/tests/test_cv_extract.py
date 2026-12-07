@@ -228,9 +228,12 @@ def test_manual_rejects_bad_email():
 
 
 # ------------------------------------------------------------------ API
+SESSION = "cv-tests-session-0001"
+
+
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as c:
+    with TestClient(app, headers={"X-Session-Id": SESSION}) as c:
         yield c
 
 
@@ -246,7 +249,7 @@ def test_upload_endpoint_returns_and_persists_facts(client):
     from app.models import UserProfile
 
     with SessionLocal() as db:
-        profile = db.query(UserProfile).first()
+        profile = db.query(UserProfile).filter_by(session_id=SESSION).first()
         assert json.loads(profile.facts_json)["email"]["value"] == "priya.sharma@example.com"
         assert profile.city == "Ahmedabad"
         assert "Kubernetes" in profile.skills.splitlines()
@@ -268,7 +271,7 @@ def test_manual_endpoint_accepts_form_and_returns_same_shape(client):
     body = res.json()
     assert set(body) == {
         "name", "email", "city", "github_url", "linkedin_url", "portfolio_url",
-        "education", "companies", "skills", "interests", "projects",
+        "education", "companies", "skills", "interests", "projects", "hometown", "activities",
     }
     assert [s["name"] for s in body["skills"]] == ["Kubernetes", "scikit-learn"]
     assert body["city"]["source"] == "manual"
@@ -659,7 +662,7 @@ def test_upload_persists_links_and_no_phone(client):
     from app.models import UserProfile
 
     with SessionLocal() as db:
-        profile = db.query(UserProfile).first()
+        profile = db.query(UserProfile).filter_by(session_id=SESSION).first()
         assert profile.github_url == "https://github.com/example-user"
         assert profile.linkedin_url == "https://www.linkedin.com/in/example-user"
         assert profile.portfolio_url == "https://example-user.example.com"
@@ -672,3 +675,12 @@ def test_manual_endpoint_link_fields(client):
     assert ok.status_code == 200 and ok.json()["github_url"]["value"] == "https://github.com/example-user"
     bad = client.post("/api/profile/manual", data={"linkedin_url": "https://example.com/me"})
     assert bad.status_code == 422
+
+
+def test_manual_hometown_and_activities_carry_snippets():
+    facts = facts_from_manual(name="Test Person", hometown="baroda", activities="Robotics club, Chess; chess")
+    assert facts.hometown.value == "Vadodara" and facts.hometown.source_snippet == "baroda"
+    assert facts.hometown.source == "manual"
+    assert [(a.name, a.source_snippet, a.source) for a in facts.activities] == [
+        ("Robotics club", "Robotics club", "manual"), ("Chess", "Chess", "manual"),
+    ]

@@ -1,0 +1,28 @@
+# Render blueprint: one Docker web service on the free plan.
+# The free disk is reset on every deploy and restart: the app re-seeds itself from data/
+# on start, but profiles, drafts and tracker history are lost (see README > Limitations).
+services:
+  - type: web
+    name: proofr
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      # Render sets PORT itself; the container listens on it.
+      - key: SEED_ON_START
+        value: "true"
+      # Optional: test-send only works with these set (it only ever sends to MY_EMAIL).
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: MY_EMAIL
+        sync: false

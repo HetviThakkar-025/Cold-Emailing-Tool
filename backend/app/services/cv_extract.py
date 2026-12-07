@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 from pypdf import PdfReader
 
 from ..schemas import (
+    ActivityFact,
     CompanyFact,
     EducationFact,
     InterestFact,
@@ -334,6 +335,16 @@ def _unique(terms: list[_Term]) -> list[_Term]:
 def match_skills(text: str) -> list[str]:
     """Canonical skill names mentioned in `text`, in order, without duplicates."""
     return [t.canonical for t in _unique(_find(_skill_terms(), text))]
+
+
+def match_cities(text: str) -> list[str]:
+    """Every canonical city mentioned in `text`, in order, without duplicates."""
+    return [t.canonical for t in _unique(_find(_city_terms(), text))]
+
+
+def contains_phone(text: str) -> bool:
+    """True if `text` holds something scrub_phones would remove (a run of years does not count)."""
+    return any(_drop_phone(m) != m.group(0) for m in _PHONE_RE.finditer(text))
 
 
 def match_city(text: str) -> str | None:
@@ -1043,6 +1054,8 @@ def facts_from_manual(
     github_url: str = "",
     linkedin_url: str = "",
     portfolio_url: str = "",
+    hometown: str = "",
+    activities: str = "",
 ) -> ProfileFacts:
     """Build ProfileFacts from form text. The snippet is exactly what the user typed.
 
@@ -1050,7 +1063,8 @@ def facts_from_manual(
       education:  Institution | Degree | Field | Years ("2024", "2020 - 2024", "2023 - Present")
       companies:  Company | Role
       projects:   Name | tech1, tech2
-      skills / interests: comma- or newline-separated
+      skills / interests / activities: comma- or newline-separated
+      hometown: a city name (normalised like city)
       github_url: github.com/<user>; linkedin_url: linkedin.com/in/<id>; portfolio_url: any http(s) URL
     """
 
@@ -1095,6 +1109,10 @@ def facts_from_manual(
 
     if city.strip():
         facts.city = ValueFact(value=match_city(city) or city.strip(), source_snippet=city.strip(), source="manual")
+    if hometown.strip():
+        facts.hometown = ValueFact(
+            value=match_city(hometown) or hometown.strip(), source_snippet=hometown.strip(), source="manual"
+        )
 
     for line in lines(education):
         inst, degree, field_name, year = cols(line, 4)
@@ -1136,5 +1154,11 @@ def facts_from_manual(
                 if t not in tech:
                     tech.append(t)
         facts.projects.append(ProjectFact(name=project_name, tech=tech, source_snippet=line, source="manual"))
+
+    seen_activities: set[str] = set()
+    for item in items(activities):
+        if item.lower() not in seen_activities:
+            seen_activities.add(item.lower())
+            facts.activities.append(ActivityFact(name=item, source_snippet=item, source="manual"))
 
     return facts

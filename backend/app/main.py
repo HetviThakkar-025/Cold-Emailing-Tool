@@ -5,9 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from .bootstrap import bootstrap_if_empty
 from .config import get_settings
-from .database import init_db
-from .routers import emails, founders, matches, outreach, profile
+from .database import SessionLocal, init_db
+from .routers import emails, founders, matches, me, outreach, profile
 
 settings = get_settings()
 
@@ -15,6 +16,9 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
+    if settings.seed_on_start:
+        with SessionLocal() as db:
+            bootstrap_if_empty(db)
     yield
 
 
@@ -28,7 +32,7 @@ app.add_middleware(
 )
 
 # All API routes live under /api so they never collide with frontend routes.
-for r in (profile.router, matches.router, founders.router, emails.router, outreach.router):
+for r in (profile.router, matches.router, founders.router, emails.router, outreach.router, me.router):
     app.include_router(r, prefix="/api")
 
 

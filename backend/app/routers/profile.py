@@ -9,6 +9,7 @@ from ..database import get_db
 from ..models import UserProfile
 from ..schemas import EducationFact, ProfileFacts
 from ..services import cv_extract
+from ..session import session_id
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 
@@ -16,10 +17,14 @@ MAX_PDF_BYTES = 10 * 1024 * 1024
 PDF_TYPES = {"application/pdf", "application/x-pdf"}
 
 
-def _current_profile(db: Session) -> UserProfile:
-    profile = db.scalars(select(UserProfile).order_by(UserProfile.id).limit(1)).first()
+def find_profile(db: Session, sid: str) -> UserProfile | None:
+    return db.scalars(select(UserProfile).where(UserProfile.session_id == sid).order_by(UserProfile.id)).first()
+
+
+def _current_profile(db: Session, sid: str) -> UserProfile:
+    profile = find_profile(db, sid)
     if profile is None:
-        profile = UserProfile()
+        profile = UserProfile(session_id=sid)
         db.add(profile)
     return profile
 
@@ -29,8 +34,8 @@ def _education_line(e: EducationFact) -> str:
     return ", ".join(p for p in (degree, e.institution, str(e.year) if e.year else None) if p)
 
 
-def _persist(db: Session, facts: ProfileFacts, raw_text: str | None = None) -> None:
-    profile = _current_profile(db)
+def _persist(db: Session, sid: str, facts: ProfileFacts, raw_text: str | None = None) -> None:
+    profile = _current_profile(db, sid)
     profile.facts_json = facts.model_dump_json()
     if raw_text is not None:
         profile.raw_text = raw_text
@@ -45,8 +50,43 @@ def _persist(db: Session, facts: ProfileFacts, raw_text: str | None = None) -> N
     db.commit()
 
 
+@router.get("", response_model=ProfileFacts)
+def get_profile(db: Session = Depends(get_db), sid: str = Depends(session_id)) -> ProfileFacts:
+    profile = find_profile(db, sid)
+    if profile is None or not profile.facts_json:
+        raise HTTPException(status_code=404, detail="No profile yet")
+    return ProfileFacts.model_validate_json(profile.facts_json)
+
+
+def _fill_provenance(facts: ProfileFacts) -> ProfileFacts:
+    """Facts typed or edited in the UI without a snippet get the typed value as their snippet."""
+    for name in ("name", "email", "city", "hometown", "github_url", "linkedin_url", "portfolio_url"):
+        fact = getattr(facts, name)
+        if fact is not None and not (fact.source_snippet or "").strip():
+            fact.source_snippet, fact.source = fact.value, "manual"
+    for group in (facts.companies, facts.skills, facts.interests, facts.projects, facts.activities):
+        for fact in group:
+            if not (fact.source_snippet or "").strip():
+                fact.source_snippet, fact.source = fact.name, "manual"
+    for e in facts.education:
+        if not (e.source_snippet or "").strip():
+            e.source_snippet = " | ".join(str(p) for p in (e.institution, e.degree, e.field, e.year) if p)
+            e.source = "manual"
+    return facts
+
+
+@router.put("", response_model=ProfileFacts)
+def replace_profile(facts: ProfileFacts, db: Session = Depends(get_db), sid: str = Depends(session_id)) -> ProfileFacts:
+    """Save the full fact list after the user edits or removes facts in the review panel."""
+    facts = _fill_provenance(facts)
+    _persist(db, sid, facts)
+    return facts
+
+
 @router.post("/upload", response_model=ProfileFacts)
-async def upload_cv(file: UploadFile = File(...), db: Session = Depends(get_db)) -> ProfileFacts:
+async def upload_cv(
+    file: UploadFile = File(...), db: Session = Depends(get_db), sid: str = Depends(session_id)
+) -> ProfileFacts:
     is_pdf_name = PurePath(file.filename or "").suffix.lower() == ".pdf"
     if file.content_type not in PDF_TYPES and not is_pdf_name:
         raise HTTPException(status_code=415, detail="Upload must be a PDF")
@@ -63,13 +103,14 @@ async def upload_cv(file: UploadFile = File(...), db: Session = Depends(get_db))
     except cv_extract.CvExtractError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    _persist(db, facts, raw_text=raw_text)
+    _persist(db, sid, facts, raw_text=raw_text)
     return facts
 
 
 @router.post("/manual", response_model=ProfileFacts)
 def save_manual(
     db: Session = Depends(get_db),
+    sid: str = Depends(session_id),
     name: Annotated[str, Form()] = "",
     email: Annotated[str, Form()] = "",
     city: Annotated[str, Form()] = "",
@@ -81,14 +122,17 @@ def save_manual(
     github_url: Annotated[str, Form(description="https://github.com/<user>")] = "",
     linkedin_url: Annotated[str, Form(description="https://www.linkedin.com/in/<id>")] = "",
     portfolio_url: Annotated[str, Form(description="Personal site URL")] = "",
+    hometown: Annotated[str, Form(description="City you grew up in")] = "",
+    activities: Annotated[str, Form(description="Clubs, sports, volunteering; comma- or newline-separated")] = "",
 ) -> ProfileFacts:
     try:
         facts = cv_extract.facts_from_manual(
             name=name, email=email, city=city, education=education, companies=companies,
             skills=skills, interests=interests, projects=projects,
             github_url=github_url, linkedin_url=linkedin_url, portfolio_url=portfolio_url,
+            hometown=hometown, activities=activities,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    _persist(db, facts)
+    _persist(db, sid, facts)
     return facts

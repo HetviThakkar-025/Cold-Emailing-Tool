@@ -1,0 +1,25 @@
+# Secrets and local state never go into the image
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+
+# Dependencies and build output are rebuilt inside the image
+**/node_modules
+**/dist
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+
+# Not needed at runtime
+.git
+.claude
+.vscode
+.idea
+docs
+backend/tests

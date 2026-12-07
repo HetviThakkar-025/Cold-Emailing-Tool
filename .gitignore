@@ -19,6 +19,13 @@ venv/
 node_modules/
 dist/
 
+# CVs and other PDFs (personal data); PDFs under docs/ are allowed
+*.pdf
+!docs/**/*.pdf
+
+# Pipeline scratch output (email_results.json and eval_report.md are meant to be committed)
+data/email_report.md
+
 # OS / editor
 .DS_Store
 Thumbs.db

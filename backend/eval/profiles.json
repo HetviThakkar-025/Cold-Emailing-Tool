@@ -1,0 +1,159 @@
+{
+  "_note": "Synthetic profiles for the matching/email eval. Names, links and emails are made up; example.com only.",
+  "profiles": [
+    {
+      "id": "p01-ml-bengaluru",
+      "form": {
+        "name": "Aarav Menon",
+        "email": "aarav.menon@example.com",
+        "city": "Bangalore",
+        "hometown": "Kochi",
+        "education": "Example Institute of Technology | B.Tech | Computer Science | 2023 - Present\nGreenfield School | Class XII | Science | 2023",
+        "companies": "Northwind Analytics | ML Intern",
+        "skills": "Python, PyTorch, NLP, FastAPI, Docker",
+        "interests": "AI, speech",
+        "projects": "Voice Notes Summariser | Python, speech recognition, LLMs\nNews Classifier | scikit-learn, NLP",
+        "activities": "Robotics club",
+        "github_url": "https://github.com/aarav-example",
+        "linkedin_url": "https://www.linkedin.com/in/aarav-example"
+      },
+      "expect": {"sectors": ["AI/ML"], "cities": ["Bengaluru"]}
+    },
+    {
+      "id": "p02-fintech-gurugram",
+      "form": {
+        "name": "Ishita Kapoor",
+        "email": "ishita.kapoor@example.com",
+        "city": "Gurgaon",
+        "education": "Sample University | B.E. | Information Technology | 2022 - Present",
+        "companies": "Ledger Labs Example | Backend Intern",
+        "skills": "Java, Spring Boot, PostgreSQL, REST APIs",
+        "interests": "fintech, payments",
+        "projects": "UPI Expense Splitter | Java, Spring Boot, PostgreSQL",
+        "github_url": "https://github.com/ishita-example"
+      },
+      "expect": {"sectors": ["Fintech"], "cities": ["Gurugram"]}
+    },
+    {
+      "id": "p03-climate-ahmedabad",
+      "form": {
+        "name": "Rohan Desai",
+        "email": "rohan.desai@example.com",
+        "city": "Ahmedabad",
+        "hometown": "Surat",
+        "education": "Example Engineering College | B.Tech | Environmental Engineering | 2021 - 2025",
+        "skills": "Python, Pandas, Data Visualization, SQL",
+        "interests": "climate, sustainability",
+        "projects": "Air Quality Dashboard | Python, Pandas, satellite data",
+        "activities": "Tree plantation drives",
+        "linkedin_url": "https://www.linkedin.com/in/rohan-example"
+      },
+      "expect": {"sectors": ["Climate Tech"], "cities": ["Ahmedabad", "Surat"]}
+    },
+    {
+      "id": "p04-devtools-pune",
+      "form": {
+        "name": "Sneha Kulkarni",
+        "email": "sneha.kulkarni@example.com",
+        "city": "Pune",
+        "education": "Demo Institute of Technology | B.Tech | Computer Engineering | 2022 - Present",
+        "companies": "Acme Cloud Example | DevOps Intern",
+        "skills": "Go, Kubernetes, Docker, Terraform, CI/CD",
+        "interests": "developer tools, open source",
+        "projects": "Deploy Preview Bot | Go, Kubernetes, GitHub Actions",
+        "github_url": "https://github.com/sneha-example"
+      },
+      "expect": {"sectors": ["Developer Tools", "B2B SaaS"], "cities": ["Pune"]}
+    },
+    {
+      "id": "p05-saas-delhi",
+      "form": {
+        "name": "Kabir Malhotra",
+        "email": "kabir.malhotra@example.com",
+        "city": "New Delhi",
+        "education": "Indian Institute of Technology Delhi | B.Tech | Mathematics and Computing | 2022 - Present",
+        "skills": "TypeScript, React, Node.js, PostgreSQL",
+        "interests": "SaaS, enterprise software",
+        "projects": "Team Standup Tracker | React, Node.js, PostgreSQL",
+        "github_url": "https://github.com/kabir-example",
+        "linkedin_url": "https://www.linkedin.com/in/kabir-example"
+      },
+      "expect": {"sectors": ["B2B SaaS"], "cities": ["Delhi"]}
+    },
+    {
+      "id": "p06-ai-surat",
+      "form": {
+        "name": "Diya Shah",
+        "email": "diya.shah@example.com",
+        "city": "Surat",
+        "education": "Example Technological University | B.Tech | Artificial Intelligence | 2023 - Present",
+        "skills": "Python, Computer Vision, OpenCV, TensorFlow",
+        "interests": "machine learning, robotics",
+        "projects": "Waste Sorting Camera | Python, OpenCV, Computer Vision",
+        "activities": "Hackathons"
+      },
+      "expect": {"sectors": ["AI/ML", "Climate Tech"], "cities": ["Surat"]}
+    },
+    {
+      "id": "p07-fintech-bengaluru-backend",
+      "form": {
+        "name": "Vikram Rao",
+        "email": "vikram.rao@example.com",
+        "city": "Bengaluru",
+        "education": "Sample Institute of Science | B.Sc | Computer Science | 2020 - 2023\nSample Institute of Science | M.Sc | Computer Science | 2023 - Present",
+        "companies": "Example Payments Co | Software Engineering Intern",
+        "skills": "Python, Django, Redis, PostgreSQL, AWS",
+        "interests": "banking, lending",
+        "projects": "Loan Eligibility API | Python, Django, PostgreSQL",
+        "github_url": "https://github.com/vikram-example"
+      },
+      "expect": {"sectors": ["Fintech"], "cities": ["Bengaluru"]}
+    },
+    {
+      "id": "p08-voice-delhi-ncr",
+      "form": {
+        "name": "Meher Bansal",
+        "email": "meher.bansal@example.com",
+        "city": "Noida",
+        "hometown": "Delhi",
+        "education": "Demo University | B.Tech | Electronics and Communication | 2022 - Present",
+        "skills": "Python, PyTorch, Speech Processing",
+        "interests": "AI, languages, dubbing",
+        "projects": "Hindi Subtitle Generator | Python, Whisper, PyTorch",
+        "linkedin_url": "https://www.linkedin.com/in/meher-example"
+      },
+      "expect": {"sectors": ["AI/ML"], "cities": ["Delhi"]}
+    },
+    {
+      "id": "p09-frontend-ahmedabad",
+      "form": {
+        "name": "Tanvi Joshi",
+        "email": "tanvi.joshi@example.com",
+        "city": "Ahmedabad",
+        "education": "Example Institute of Design and Technology | B.Des | Interaction Design | 2021 - 2025",
+        "companies": "Pixel Example Studio | Frontend Intern",
+        "skills": "JavaScript, React, Figma, Tailwind CSS",
+        "interests": "design systems, AI",
+        "projects": "Portfolio Builder | React, Tailwind CSS",
+        "github_url": "https://github.com/tanvi-example"
+      },
+      "expect": {"sectors": ["AI/ML", "B2B SaaS"], "cities": ["Ahmedabad"]}
+    },
+    {
+      "id": "p10-data-gurugram-climate",
+      "form": {
+        "name": "Arjun Sethi",
+        "email": "arjun.sethi@example.com",
+        "city": "Gurugram",
+        "hometown": "Pune",
+        "education": "Sample School of Engineering, Example University | B.Tech | Civil Engineering | 2022 - Present",
+        "skills": "Python, SQL, GIS, Data Analysis",
+        "interests": "climate tech, renewable energy",
+        "projects": "Solar Potential Mapper | Python, GIS, satellite imagery",
+        "activities": "Cycling club",
+        "linkedin_url": "https://www.linkedin.com/in/arjun-example"
+      },
+      "expect": {"sectors": ["Climate Tech"], "cities": ["Gurugram", "Pune"]}
+    }
+  ]
+}
